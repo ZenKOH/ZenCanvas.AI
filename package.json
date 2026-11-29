@@ -1,0 +1,13 @@
+{
+  "name": "zencanvas-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent local-first knowledge workspace",
+  "scripts": {
+    "test": "node --test test.js",
+    "check": "node --check core.js && node --check app.js && node --test test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
