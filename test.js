@@ -1,0 +1,11 @@
+const test=require('node:test');const assert=require('node:assert/strict');const M=require('./core.js');
+test('seed is valid',()=>assert.equal(M.validate(M.seed()).items.length,4));
+test('search is case insensitive',()=>assert.equal(M.search(M.seed(),'FICTIONAL').length,1));
+test('connections reject duplicates and self-links',()=>{const s=M.seed(),[a,b]=s.nodes;assert.equal(M.connect(s,a.id,b.id),true);assert.equal(M.connect(s,b.id,a.id),false);assert.equal(M.connect(s,a.id,a.id),false)});
+test('removal clears incoming links and canvas edges',()=>{const s=M.seed(),[a,b]=s.items;b.links=[a.id];M.connect(s,a.id,b.id);M.remove(s,a.id);assert.equal(s.edges.length,0);assert.equal(b.links.length,0);assert.equal(s.nodes.length,3)});
+test('JSON backup round trip',()=>{const s=M.seed();assert.deepEqual(M.validate(JSON.parse(JSON.stringify(s))),s)});
+test('reject unsupported version',()=>assert.throws(()=>M.validate({...M.seed(),version:99})));
+test('reject dangling nodes',()=>assert.throws(()=>M.validate({...M.seed(),nodes:[{id:'missing',x:0,y:0}]})));
+test('reject duplicate item IDs',()=>{const s=M.seed();s.items.push(s.items[0]);assert.throws(()=>M.validate(s))});
+test('reject dangling document links',()=>{const s=M.seed();s.items[0].links=['missing'];assert.throws(()=>M.validate(s))});
+test('reject invalid statuses',()=>{const s=M.seed();s.items[0].status='approved';assert.throws(()=>M.validate(s))});
