@@ -1,0 +1,14 @@
+/* v0.2 extensions: versioned envelope and bounded history. */
+const ZenV2 = (function v2(M){
+ const clone=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),limit=20,budget=1500000;
+ function migrate(raw){if(raw?.version===1)return {version:2,workspace:M.validate(raw),revisions:[]};if(raw?.version!==2||!Array.isArray(raw.revisions)||raw.revisions.length>limit)throw Error("Invalid v2 backup");let ids=new Set(),revisions=raw.revisions.map(r=>{if(!r||typeof r.id!=="string"||!r.id||r.id.length>100||ids.has(r.id)||typeof r.label!=="string"||r.label.length>200||typeof r.at!=="string"||r.at.length>100)throw Error("Invalid revision");ids.add(r.id);return {id:r.id,label:r.label,at:r.at,workspace:M.validate(r.workspace)}});if(JSON.stringify(revisions).length>budget)throw Error("Revision budget exceeded");return {version:2,workspace:M.validate(raw.workspace),revisions}}
+ function checkpoint(env,label){let r={id:globalThis.crypto?.randomUUID?.()??Date.now()+"-"+Math.random(),label:String(label).slice(0,200),at:new Date().toISOString(),workspace:clone(env.workspace)};let next=[r,...env.revisions];if(JSON.stringify(next).length>budget||next.length>limit)throw Error("Revision capacity reached; export a backup and remove an old checkpoint first.");return {...env,revisions:next}}
+ function history(initial){let current=clone(initial),past=[],future=[];const trim=a=>{while(a.length>limit||JSON.stringify(a).length>budget)a.shift()};return {record(next){if(same(current,next))return false;past.push(current);trim(past);current=clone(next);future=[];return true},undo(){if(!past.length)return null;future.push(current);trim(future);current=past.pop();return clone(current)},redo(){if(!future.length)return null;past.push(current);trim(past);current=future.pop();return clone(current)},canUndo:()=>past.length>0,canRedo:()=>future.length>0}}
+ const split=body=>body.split("\n"),join=lines=>lines.join("\n");
+ const prefixes={paragraph:"",heading:"# ",subheading:"## ",bullet:"- ",quote:"> ",task:"- [ ] ",code:"    "};
+ function typeOf(line){return /^- \[[ xX]\] /.test(line)?"task":line.startsWith("## ")?"subheading":line.startsWith("# ")?"heading":line.startsWith("- ")?"bullet":line.startsWith("> ")?"quote":line.startsWith("    ")?"code":"paragraph"}
+ function changeType(line,type){if(!Object.hasOwn(prefixes,type))throw Error("Unknown block type");let t=typeOf(line);return prefixes[type]+(t==="task"?line.slice(6):line.slice(prefixes[t].length))}
+ function zoomAt(old,next,left,top,x,y){if(!Number.isFinite(old)||old<=0||!Number.isFinite(next))throw Error("Invalid zoom");next=Math.max(.25,Math.min(2,next));return {zoom:next,left:(left+x)*next/old-x,top:(top+y)*next/old-y}}
+ return {migrate,checkpoint,history,split,join,prefixes,typeOf,changeType,zoomAt};
+})(typeof module !== 'undefined' ? require('./core.js') : ZenModel);
+if(typeof module !== 'undefined')module.exports=ZenV2;
