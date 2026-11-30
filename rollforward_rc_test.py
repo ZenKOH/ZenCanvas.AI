@@ -30,4 +30,17 @@ class Tests(unittest.TestCase):
         with self.assertRaises(RuntimeError):self.consume("before")
         j=json.loads(self.j.read_text());j["body"]["cipher"]="AAAA";self.j.write_text(json.dumps(j))
         with self.assertRaises(ValueError):self.recover()
+    def test_audit_legacy_recovery_cannot_discard_durable_intent(self):
+        with self.assertRaises(RuntimeError):self.consume("before")
+        with self.assertRaises(ValueError):R.recover_only(self.db,self.j,self.key,self.vid)
+        self.assertEqual(self.recover()["receipt_count"],1)
+        self.assertIsNone(self.consume())
+    def test_audit_reject_invalid_crash_selector(self):
+        with self.assertRaises(ValueError):self.consume("typo")
+        self.assertEqual(self.recover()["receipt_count"],0)
+    def test_audit_concurrent_consumers(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=2) as ex:results=list(ex.map(lambda _:self.consume(),range(2)))
+        self.assertEqual(results.count(True),1)
+        self.assertEqual(self.recover()["receipt_count"],1)
 if __name__=="__main__":unittest.main(verbosity=2)
