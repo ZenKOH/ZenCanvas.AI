@@ -34,7 +34,7 @@ def load(root):
             r=json.loads(line);label=r.get("label_after")
             label=label.strip().upper().replace(" ","_") if isinstance(label,str) else ""
             labels[label]=labels.get(label,0)+1
-            if label not in ("SUPPORTS","REFUTES","NOT_ENOUGH_INFO","NOT_ENOUGH_INFORMATION","NOT_ENOUGH_EVIDENCE"):malformed+=1;continue
+            if label not in ("SUPPORTS","REFUTES","NOT_ENOUGH","NOT_ENOUGH_INFO","NOT_ENOUGH_INFORMATION","NOT_ENOUGH_EVIDENCE"):malformed+=1;continue
             evidence=r.get("evidence")
             if not isinstance(evidence,list) or not isinstance(r.get("claim"),str):malformed+=1;continue
             # Published evidence entries are [title, sentence] or lists of strings.
