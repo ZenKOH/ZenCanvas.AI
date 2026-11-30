@@ -46,4 +46,15 @@ class Tests(unittest.TestCase):
         self.assertFalse(C.consume(self.db,t))
     def test_expiry_after_check(self):
         C.create(self.db,[self.good]);t,_=C.issue(self.db,[self.q],60,"APPROVE STRUCTURED REVIEW");ticks=iter([0,10**15]);self.assertFalse(C.consume(self.db,t,clock=lambda:next(ticks)))
+    def test_audit_decimal_precision(self):
+        a={**self.q,"value":"1234567890123456789012345678901"}
+        b={**a,"value":"1234567890123456789012345678902"}
+        self.assertFalse(R.assess([a],[self.row("b",b)])["sufficient"])
+    def test_audit_invalid_replace_preserves_generation(self):
+        C.create(self.db,[self.good])
+        with self.assertRaises(ValueError):C.replace(self.db,[self.good,self.good],1)
+        with closing(connect(self.db)) as c:self.assertEqual(c.execute("SELECT generation FROM evidence").fetchone()[0],1)
+    def test_audit_boolean_generation_rejected(self):
+        C.create(self.db,[self.good])
+        with self.assertRaises(ValueError):C.replace(self.db,[self.bad],True)
 if __name__=="__main__":unittest.main(verbosity=2)
