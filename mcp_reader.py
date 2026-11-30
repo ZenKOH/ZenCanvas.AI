@@ -5,8 +5,10 @@ MAX_BYTES=20_000_000
 MAX_LINE=65536
 def load_snapshot(path):
     p=Path(path)
-    if p.stat().st_size>MAX_BYTES: raise ValueError("snapshot too large")
-    data=json.loads(p.read_text(encoding="utf-8"))
+    with p.open("rb") as f: raw=f.read(MAX_BYTES+1)
+    if len(raw)>MAX_BYTES: raise ValueError("snapshot too large")
+    data=json.loads(raw)
+    if not isinstance(data,dict): raise ValueError("snapshot must be an object")
     if data.get("format")!="zencanvas-agent-snapshot-v1" or data.get("authority")!="read-only": raise ValueError("not an approved snapshot")
     rows=data.get("records")
     if not isinstance(rows,list) or not 1<=len(rows)<=2000: raise ValueError("invalid records")
@@ -28,6 +30,7 @@ def dispatch(msg,rows):
     if not isinstance(msg,dict) or msg.get("jsonrpc")!="2.0": return {"jsonrpc":"2.0","id":None,"error":{"code":-32600,"message":"Invalid request"}}
     if "id" not in msg: return None
     ident=msg["id"];method=msg.get("method");p=msg.get("params",{})
+    if type(ident) not in (str,int,type(None)) or not isinstance(method,str): return {"jsonrpc":"2.0","id":None,"error":{"code":-32600,"message":"Invalid request"}}
     def result(x): return {"jsonrpc":"2.0","id":ident,"result":x}
     def error(code,message): return {"jsonrpc":"2.0","id":ident,"error":{"code":code,"message":message}}
     if not isinstance(p,dict): return error(-32602,"Invalid params")
@@ -49,8 +52,11 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--snapshot",required=True);p.add_argument("--approve-read-only",action="store_true");a=p.parse_args()
     if not a.approve_read_only: p.error("explicit --approve-read-only required")
     rows=load_snapshot(a.snapshot)
-    for line in sys.stdin.buffer:
+    while True:
+        line=sys.stdin.buffer.readline(MAX_LINE+1)
+        if not line: break
         if len(line)>MAX_LINE:
+            while line and not line.endswith(b"\n"): line=sys.stdin.buffer.readline(MAX_LINE+1)
             print(json.dumps({"jsonrpc":"2.0","id":None,"error":{"code":-32600,"message":"Request too large"}}),flush=True);continue
         try: reply=dispatch(json.loads(line),rows)
         except (ValueError,TypeError): reply={"jsonrpc":"2.0","id":None,"error":{"code":-32700,"message":"Invalid JSON"}}
