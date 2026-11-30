@@ -29,4 +29,11 @@ class Tests(unittest.TestCase):
         rows=self.rows+[{"id":"b","title":"other","body":"quartz"}]
         self.assertEqual(R.bm25(rows,"walking")[0][0],"a")
         self.assertEqual(R.fuse(R.bm25(rows,"walking"),[("a",.9),("b",.1)])[0][0],"a")
+    def test_audit_expiry_during_retrieval(self):
+        ticks=iter([0,10**15])
+        r=S.request(self.db,self.token,self.req,clock=lambda:next(ticks))
+        self.assertIn("error",r)
+    def test_audit_nonfinite_clock_denied(self):
+        r=S.request(self.db,self.token,self.req,clock=lambda:float("nan"))
+        self.assertIn("error",r)
 if __name__=="__main__":unittest.main(verbosity=2)
