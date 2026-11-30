@@ -15,11 +15,13 @@ def setup(root):
     snapshot_download(MODEL,revision=REV_D,allow_patterns=list(FILES),local_dir=d)
     (d/"manifest.json").write_text(json.dumps({"revision":REV_D,"files":{f:sha(d/f) for f in FILES}}))
     hf_hub_download("facebook/anli",ANLI_FILE,repo_type="dataset",revision=ANLI_REV,local_dir=root/"anli")
-    commit=json.loads(fetch("https://api.github.com/repos/copenlu/sufficient_facts/commits/master"))["sha"]
+    commit="1fbc36364f5639d294299784958599fda0978472"
     (root/"source-commit.txt").write_text(commit)
     for name in ("fever","vitaminc"):
         b=fetch(f"https://raw.githubusercontent.com/copenlu/sufficient_facts/{commit}/data/sufficient_facts/{name}_sufficient_facts.jsonl")
         if len(b)>30_000_000:raise ValueError("source too large")
+        expected={"fever":"c6b8910a3d4a358140ed0bd4fdbb5f94acf957c37b80b4732a1c0577e5979532","vitaminc":"be196f486a4cd0fbd63206c4d7b54ba3c6dbd5e5c1733a6ebc61b0d4986cde6d"}
+        if hashlib.sha256(b).hexdigest()!=expected[name]:raise ValueError("historical corpus hash mismatch")
         (root/(name+".jsonl")).write_bytes(b)
 def sample(rows,n):return sorted(rows,key=lambda r:hashlib.sha256(str(r[0]).encode()).hexdigest())[:n]
 def load(root):
