@@ -1,6 +1,6 @@
 """External checkpoint verification for v8 encrypted store.
 Anchor is independently retained by trusted operator. No atomic two-file commit."""
-import hashlib,json
+import hashlib,json,re
 from contextlib import closing
 from authority_v6 import connect
 from encrypted_v8 import open_state,consume
@@ -8,7 +8,7 @@ def fingerprint(c):
     g,b=c.execute("SELECT generation,cipher FROM state WHERE id=1").fetchone()
     return {"generation":g,"cipher_sha256":hashlib.sha256(b).hexdigest()}
 def checkpoint(path,key,vault_id):
-    if not isinstance(vault_id,str) or len(vault_id)!=64:raise ValueError("independent vault identity required")
+    if not isinstance(vault_id,str) or not re.fullmatch(r"[0-9a-f]{64}",vault_id):raise ValueError("independent vault identity required")
     with closing(connect(path)) as c:
         c.execute("BEGIN IMMEDIATE");open_state(c,key);a={"vault_id":vault_id,**fingerprint(c)};c.commit();return a
 def anchored_consume(path,key,token,anchor,vault_id,clock=None):
@@ -19,6 +19,7 @@ def anchored_consume(path,key,token,anchor,vault_id,clock=None):
     from authority_v6 import tokenhash
     clock=clock or time.time
     if not isinstance(token,str) or not isinstance(anchor,dict) or not isinstance(vault_id,str) or len(vault_id)!=64:return None
+    if type(anchor.get("generation")) is not int or not isinstance(anchor.get("cipher_sha256"),str):return None
     try:
         with closing(connect(path)) as c:
             c.execute("BEGIN IMMEDIATE");g,s=open_state(c,key)
