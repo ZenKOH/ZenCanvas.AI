@@ -53,4 +53,13 @@ class Tests(unittest.TestCase):
         f=json.loads(Path("benchmarks/sufficiency-fixture.json").read_text())
         for c in f["calibration"]+f["heldout"]:
             self.assertEqual(independent_support(c["initial"],c["requirements"]),assess(c["requirements"],c["initial"])["sufficient"],c["id"])
+    def test_audit_missing_state_fails_closed(self):
+        t,_=self.issue()
+        with closing(connect(self.db)) as c:c.execute("DELETE FROM state")
+        self.assertFalse(E.consume(self.db,self.key,t))
+    def test_audit_invalid_token_fails_closed(self):
+        self.assertFalse(E.consume(self.db,self.key,None))
+    def test_audit_blank_entity_not_complete(self):
+        from independent_v8 import decompose
+        self.assertFalse(decompose("At  , walking speed was 0.8 m/s in 2026-Q1.")["complete"])
 if __name__=="__main__":unittest.main(verbosity=2)
