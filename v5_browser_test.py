@@ -1,0 +1,36 @@
+import json,os,unittest
+from playwright.sync_api import sync_playwright,expect
+BASE=os.environ.get("ZEN_URL","http://127.0.0.1:8000")
+class EncryptedEdit(unittest.TestCase):
+    def test_edit_restore_rotation_and_stale_tab(self):
+        with sync_playwright() as p:
+            b=p.chromium.launch();ctx=b.new_context();page=ctx.new_page();errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.goto(BASE+"/v5.html")
+            expect(page.locator("#notice")).to_have_text("Locked")
+            raw=page.evaluate("ZenModel.seed()")
+            page.locator("#backup").set_input_files({"name":"test.json","mimeType":"application/json","buffer":json.dumps(raw).encode()})
+            page.locator("#pass").fill("long original passphrase");page.locator("#create").click()
+            expect(page.locator("#notice")).to_have_text("Encrypted commit saved",timeout=15000)
+            other=ctx.new_page();other.goto(BASE+"/v5.html")
+            expect(other.locator("#notice")).to_have_text("Locked")
+            other.locator("#pass").fill("long original passphrase");other.locator("#unlock").click()
+            expect(other.locator("#notice")).to_have_text("Unlocked in memory",timeout=15000)
+            page.locator("#body").fill("sensitive fictional marker");page.locator("#save").click()
+            expect(page.locator("#notice")).to_have_text("Encrypted commit saved")
+            other.locator("#body").fill("stale write");other.locator("#save").click()
+            expect(other.locator("#notice")).to_contain_text("Concurrent write conflict")
+            page.locator("#old-pass").fill("long original passphrase");page.locator("#new-pass").fill("long rotated passphrase");page.locator("#rotate").click()
+            expect(page.locator("#notice")).to_contain_text("Passphrase rotated",timeout=15000)
+            raw=page.evaluate("async()=>{let db=await ZenStore.open('ZenCanvas-v5-encrypted');let r=await ZenStore.read(db);db.close();return r.data}")
+            self.assertNotIn("sensitive fictional marker",json.dumps(raw))
+            page.locator("#lock").click();expect(page.locator("#workspace")).to_be_hidden()
+            page.locator("#pass").fill("long original passphrase");page.locator("#unlock").click()
+            expect(page.locator("#notice")).to_contain_text("Rejected",timeout=15000)
+            page.locator("#pass").fill("long rotated passphrase");page.locator("#unlock").click()
+            expect(page.locator("#body")).to_have_value("sensitive fictional marker",timeout=15000)
+            page.once("dialog",lambda d:d.accept());page.locator("#restore").click()
+            expect(page.locator("#notice")).to_have_text("Encrypted commit saved")
+            self.assertNotEqual(page.locator("#body").input_value(),"sensitive fictional marker")
+            self.assertEqual(errors,[]);b.close()
+if __name__=="__main__":unittest.main(verbosity=2)
