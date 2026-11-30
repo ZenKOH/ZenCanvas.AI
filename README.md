@@ -1,27 +1,31 @@
-# ZenCanvas.AI v0.9 — Robust Evidential Reasoning & Model-Uncertainty Assurance
-Experimental offline research. All previous release gates remain. No clinical or production use; no external action tools, no paid API.
+# ZenCanvas.AI v1.0-RC — Minimum Sufficient Evidential Assurance & Adversarial Generalisation
+
+Research release candidate only. Not a production release. Prior datasets, audit records and frozen protocols remain intact. No external actions or paid AI API.
+
 | ID | Candidate | Residual limitation |
 |---|---|---|
-| ZC-73 | Published RTE replay and SNLI validation subset | Only two corpora; model training overlap possible |
-| ZC-74 | Inherited restricted parser and unparsed clause reporting | Independent completeness labels and unrestricted decomposition not implemented |
-| ZC-75 | Numeric/negation veto and restricted contextual verifier | No general entity/temporal grounding |
-| ZC-76 | MiniLM versus pinned DeBERTa-v3-small ONNX | Larger candidate not presumed better |
-| ZC-77 | Within-corpus and cross-corpus threshold transfer | Limited shifts; no guaranteed calibration |
-| ZC-78 | Wilson upper bound calibration and heldout risk/coverage intervals | Descriptive, not selection-adjusted or independent training guarantee |
-| ZC-79 | Joint-distribution uncertainty mixture, exact finite inference | Known finite models, not estimated from real data |
-| ZC-80 | Exhaustive fixed-order adaptive stopping and exact adaptive planner | Three actions, oracle comparator not deployable |
-| ZC-81 | Dependent, inverted, degraded, unseen and prior-shift models | Synthetic distributions |
-| ZC-82 | Utility-dependent stopping and abstention | Not logical sufficiency, stipulated costs and losses |
-| ZC-83 | Reproduced v8 rollback and substitution, external exact checkpoint check | External custody; no atomic cross-file commit, checkpoint bootstrap trust |
-| ZC-84 | Frozen gates and historical replay | Manual Safari, real export migration, independent review open |
+| ZC-85 | ANLI and SufficientFacts FEVER/VitaminC external evaluation | Supplied evidence only; ANLI noncommercial research licence |
+| ZC-86 | Human-labelled evidence-removal diagnostic | Not independently labelled atomic claim decomposition completeness |
+| ZC-87 | Numeric token veto ablation | Not entity binding, date semantics or robust contextual grounding |
+| ZC-88 | Frozen SNLI-to-new-domain transfer | No learned distribution-shift detector or valid conditional calibration guarantee |
+| ZC-89 | Two model agreement/disagreement and joint false acceptance | Shared training/architecture dependencies, no independent errors assumed |
+| ZC-90 | Exhaustive horizon-two pure minimax and randomized primal/dual LP over convex hull | Finite specified ambiguity set; no guarantees outside it |
+| ZC-91 | Historical model misspecification replay | No real observation-model estimation |
+| ZC-92 | Root abstention regret and utility-optimal policy trees | Not logical sufficiency or a general stopping certificate |
+| ZC-93 | AND/OR, single-model, numeric-veto, static and no-acquisition baselines | No code deletion until evidence supports it; preserve history |
+| ZC-94 | Authenticated encrypted vault and staged journal, before/after commit recovery | Pending old endpoint rollback indistinguishable from aborted commit; trusted journal required |
+| ZC-95 | Separate POSIX encrypted transactional sandbox | Unified browser integration not implemented |
+| ZC-96 | Frozen acceptance criteria, regression and independent aggregate reproduction | Manual Safari, real user migration, independent external review outstanding |
 
+Reproduce:
 ```sh
-python -m pip install -r requirements-semantic.txt -r requirements-v8.txt
+python -m pip install -r requirements-semantic.txt -r requirements-v8.txt -r requirements-rc.txt
 python nli_v7.py --setup --model-dir .zen-nli
-python external_v9.py --setup --root .zen-v9 --minilm .zen-nli
-python external_v9.py --root .zen-v9 --minilm .zen-nli
-python planning_v9.py
-python v9_python_test.py
+python external_rc.py --setup --root .zen-rc --minilm .zen-nli
+python external_rc.py --root .zen-rc --minilm .zen-nli
+python minimax_rc.py
+python rc_python_test.py
 ```
-See benchmarks/ROBUST-PROTOCOL.md. No raw external text in outputs. DeBERTa Apache-2.0, full CPU ONNX; model cards name SNLI training, so validation is external to ZenCanvas but not guaranteed independent of training. The planner knows the joint distribution it assumes; mixture is Bayesian average, not minimax. True model oracle is only a reference. 
-Anchored receipt checks exact externally retained ciphertext digest/generation inside the database transaction. It does NOT change v8 encryption or prohibit unanchored v8 API usage; an operator must enforce the new interface. Identity is external metadata, not authenticated inside v8 ciphertext. The trusted operator must not regenerate anchors after suspected tampering; successful consume returns a new anchor for independent retention. Crash before anchor update denies future operation, not automatically recoverable. Rollback of both files, key theft and arbitrary local code remain outside scope. No automatic migration/browser integration. Prior audit chain reconciles ZC-01–72; unresolved requirements not waived. No outbound licence selected.
+See benchmarks/MINIMUM-ASSURANCE-PROTOCOL.md. External models use pinned ONNX CPU weights; no training independence guarantee. ANLI CC-BY-NC-4.0 research only; SufficientFacts MIT dataset card. Results include scores/IDs, not raw external text. Source commit and file hashes recorded. All old experiments unchanged, historical RTE not fresh holdout. 
+The minimax objective is worst expected utility over four specified distributions (or their convex hull); randomized policies sample once before observations. Static comparator may stop based on observations. Oracle is a bound. 
+Recovery uses external trusted journal HMAC and per-vault AEAD identity, POSIX advisory lock and fsync. A pending transition permits exact old or new endpoint recovery; rollback to old after commit but before finalization cannot be distinguished from an aborted commit. This is reproduced in tests. Finalized rollback rejected if current journal retained. Journal and database rollback together, compromised key, hostile local process, power-loss filesystem guarantees and external side effects are outside scope. No browser coupling, migration or production use. No outbound project licence selected. Prior ZC-01–84 reconciliation retained; all release gates remain.
