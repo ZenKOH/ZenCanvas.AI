@@ -17,8 +17,10 @@ def validate_requirement(r):
     if not isinstance(r,dict) or set(r)!=set(FIELDS) or any(not isinstance(r[k],str) or not r[k].strip() or len(r[k])>120 for k in FIELDS) or r["polarity"] not in ("affirmed","negated"):raise ValueError("invalid requirement")
     return r
 def extract(rows):
+    if not isinstance(rows,list) or len(rows)>2000 or any(not isinstance(r,dict) or any(not isinstance(r.get(k),str) for k in ('id','body','source')) or not r['id'] or len(r['body'])>500000 for r in rows) or len({r['id'] for r in rows})!=len(rows):raise ValueError('invalid corpus')
     facts=[]
     for row in rows:
+        if not row['source'].strip():continue
         for m in PAT.finditer(row["body"]):
             facts.append({"record":row["id"],"source":row["source"],"start":m.start(),"end":m.end(),"quote":m.group(0),"record_digest":digest(row),"fact":dict(zip(FIELDS,m.groups()))})
     return facts
