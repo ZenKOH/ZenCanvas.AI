@@ -189,3 +189,35 @@ jobs:
           path: |
             minimax-results.json
             external-rc-results.json
+  reliability-boundaries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-semantic.txt -r requirements-v8.txt -r requirements-rc.txt
+      - run: python recovery_rc2_test.py
+      - run: python grounding_rc2.py
+      - run: python necessity_rc2.py
+      - name: Fetch published human annotations and pinned local model
+        run: |
+          python annotation_rc2.py --setup --root /tmp/zen-factlens --model-dir /tmp/zen-nli
+          python nli_v7.py --setup --model-dir /tmp/zen-nli
+      - name: Evaluate independently rated decomposition candidates
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python annotation_rc2.py --root /tmp/zen-factlens --model-dir /tmp/zen-nli
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reliability-boundaries-results
+          path: |
+            rc2-grounding-results.json
+            rc2-necessity-results.json
+            rc2-annotation-results.json
