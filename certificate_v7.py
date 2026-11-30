@@ -4,13 +4,16 @@ import json,sqlite3,time,math,secrets,hashlib,os
 from contextlib import closing
 from authority_v6 import connect,tokenhash
 from evidence_v6 import digest
-from requirements_v7 import assess
+from requirements_v7 import assess,extract
 def create(path,rows):
+    extract(rows)
     fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
     with closing(connect(path)) as c:
         c.executescript("CREATE TABLE evidence(id INTEGER PRIMARY KEY CHECK(id=1),generation INTEGER,rows TEXT);CREATE TABLE grants(token TEXT PRIMARY KEY,expires REAL,used INTEGER,revoked INTEGER,certificate TEXT);CREATE TABLE receipts(id INTEGER PRIMARY KEY,token TEXT UNIQUE,certificate TEXT);")
         c.execute("INSERT INTO evidence VALUES(1,1,?)",(json.dumps(rows),))
 def replace(path,rows,expected):
+    if type(expected) is not int or expected<1:raise ValueError("invalid generation")
+    extract(rows)
     with closing(connect(path)) as c:
         c.execute("BEGIN IMMEDIATE");r=c.execute("SELECT generation FROM evidence").fetchone()
         if r[0]!=expected:c.rollback();return False
