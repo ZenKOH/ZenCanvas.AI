@@ -1,0 +1,529 @@
+{
+  "description": "Hand-authored diagnostic corpus; calibration and held-out query sets fixed before evaluation, shared documents; not representative external dataset. Unanswerable includes topical hard negatives.",
+  "records": [
+    {
+      "id": "a",
+      "title": "Mobility measures",
+      "body": "Timed Up and Go measures time to rise, walk three metres, turn, return and sit.",
+      "source": "synthetic:a",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "b",
+      "title": "Balance measure",
+      "body": "Berg Balance Scale comprises fourteen functional balance tasks scored by performance.",
+      "source": "synthetic:b",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "c",
+      "title": "Stroke study",
+      "body": "In a randomised trial, gait speed did not improve significantly relative to usual care at twelve weeks.",
+      "source": "synthetic:c",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d",
+      "title": "Stroke study replication",
+      "body": "In a separate trial, gait speed improved significantly relative to usual care at twelve weeks.",
+      "source": "synthetic:d",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "e",
+      "title": "Robot safety",
+      "body": "A controller must stop motion if the available braking distance is insufficient for the current velocity.",
+      "source": "synthetic:e",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "f",
+      "title": "Thermal safety",
+      "body": "A battery temperature sensor initiates shutdown at the manufacturer's thermal limit.",
+      "source": "synthetic:f",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "g",
+      "title": "Data governance",
+      "body": "A revoked access token must not authorise a new request; previously disclosed copies cannot be recalled.",
+      "source": "synthetic:g",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "h",
+      "title": "Finance",
+      "body": "Cash runway is unrestricted cash divided by monthly net cash burn.",
+      "source": "synthetic:h",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "i",
+      "title": "Data recovery",
+      "body": "An authenticated encrypted backup may be restored only after integrity verification and the correct passphrase.",
+      "source": "synthetic:i",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "j",
+      "title": "Scientific review",
+      "body": "A systematic review searches predefined databases and applies eligibility criteria before assessing bias.",
+      "source": "synthetic:j",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "k",
+      "title": "Research ethics",
+      "body": "Informed consent requires comprehensible disclosure, voluntary participation and an opportunity to withdraw.",
+      "source": "synthetic:k",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "l",
+      "title": "Hand rehabilitation",
+      "body": "Mirror visual feedback uses reflection of the unaffected hand during attempted movement of the impaired hand.",
+      "source": "synthetic:l",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "m",
+      "title": "Clinical trial registration",
+      "body": "Prospective registration records the protocol and primary outcome before recruitment.",
+      "source": "synthetic:m",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "n",
+      "title": "Knowledge graph",
+      "body": "Directed typed edges represent relationships between records; contradiction edges do not establish which claim is true.",
+      "source": "synthetic:n",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "o",
+      "title": "Archive handling",
+      "body": "ZIP entries are checked for traversal and duplicates before import; attachments may require a separate manifest.",
+      "source": "synthetic:o",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "p",
+      "title": "Key rotation",
+      "body": "Changing the vault key protects new ciphertext but does not re-encrypt previously exported backups.",
+      "source": "synthetic:p",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "q",
+      "title": "Memory clinic",
+      "body": "A cognitive screening test is not a definitive diagnosis of dementia.",
+      "source": "synthetic:q",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "r",
+      "title": "Agent planning",
+      "body": "A proposed action requires a separate execution-time permission check before a side effect.",
+      "source": "synthetic:r",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "s",
+      "title": "Sensor reliability",
+      "body": "A disconnected sensor must not be interpreted as a zero measurement.",
+      "source": "synthetic:s",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "t",
+      "title": "Rehabilitation dose",
+      "body": "Treatment frequency and duration should be documented independently of the intensity of each session.",
+      "source": "synthetic:t",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "u",
+      "title": "Hospital capacity",
+      "body": "Bed occupancy is occupied beds divided by available beds.",
+      "source": "synthetic:u",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "v",
+      "title": "Adverse event",
+      "body": "A fall during therapy should be documented, assessed and reported according to institutional policy.",
+      "source": "synthetic:v",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "w",
+      "title": "Calibration",
+      "body": "Measurement uncertainty is estimated by comparing a device with a traceable reference standard.",
+      "source": "synthetic:w",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "x",
+      "title": "Clinical translation",
+      "body": "A feasibility study examines recruitment and acceptability, not definitive treatment efficacy.",
+      "source": "synthetic:x",
+      "kind": "document",
+      "status": "draft"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "c01",
+      "query": "test involving standing walking turning sitting",
+      "relevant": [
+        "a"
+      ]
+    },
+    {
+      "id": "c02",
+      "query": "how long until funds run out",
+      "relevant": [
+        "h"
+      ]
+    },
+    {
+      "id": "c03",
+      "query": "permission cancelled after a document was shared",
+      "relevant": [
+        "g"
+      ]
+    },
+    {
+      "id": "c04",
+      "query": "reflected movement of an unaffected limb",
+      "relevant": [
+        "l"
+      ]
+    },
+    {
+      "id": "c05",
+      "query": "is a feasibility study proof of effectiveness",
+      "relevant": [
+        "x"
+      ]
+    },
+    {
+      "id": "c06",
+      "query": "what is the exact battery shutdown temperature",
+      "relevant": []
+    },
+    {
+      "id": "c07",
+      "query": "which treatment improves gait more across both studies",
+      "relevant": []
+    },
+    {
+      "id": "c08",
+      "query": "recipe for a sourdough starter",
+      "relevant": []
+    },
+    {
+      "id": "c09",
+      "query": "can an old export be opened after changing the key",
+      "relevant": [
+        "p"
+      ]
+    },
+    {
+      "id": "c10",
+      "query": "measurements when transducer unplugged",
+      "relevant": [
+        "s"
+      ]
+    },
+    {
+      "id": "c11",
+      "query": "who won the 2022 world cup",
+      "relevant": []
+    },
+    {
+      "id": "c12",
+      "query": "how many tasks does Berg use",
+      "relevant": [
+        "b"
+      ]
+    },
+    {
+      "id": "c13",
+      "query": "how to obtain permission to perform a side effect",
+      "relevant": [
+        "r"
+      ]
+    },
+    {
+      "id": "c14",
+      "query": "what was the hospital's occupancy last month",
+      "relevant": []
+    },
+    {
+      "id": "c15",
+      "query": "how to compare a device to a reference",
+      "relevant": [
+        "w"
+      ]
+    },
+    {
+      "id": "c16",
+      "query": "what is the recruitment target in the registered protocol",
+      "relevant": []
+    }
+  ],
+  "heldout": [
+    {
+      "id": "h01",
+      "query": "test of ability to stand walk turn and sit",
+      "relevant": [
+        "a"
+      ]
+    },
+    {
+      "id": "h02",
+      "query": "fourteen scored balance activities",
+      "relevant": [
+        "b"
+      ]
+    },
+    {
+      "id": "h03",
+      "query": "trial showing no significant walking speed benefit at week twelve",
+      "relevant": [
+        "c"
+      ]
+    },
+    {
+      "id": "h04",
+      "query": "trial showing significant walking speed benefit at week twelve",
+      "relevant": [
+        "d"
+      ]
+    },
+    {
+      "id": "h05",
+      "query": "can a robot continue if stopping space is too short",
+      "relevant": [
+        "e"
+      ]
+    },
+    {
+      "id": "h06",
+      "query": "shutdown due to hot power cell",
+      "relevant": [
+        "f"
+      ]
+    },
+    {
+      "id": "h07",
+      "query": "prevent next search after grant withdrawal",
+      "relevant": [
+        "g"
+      ]
+    },
+    {
+      "id": "h08",
+      "query": "months of financial survival from money and expenses",
+      "relevant": [
+        "h"
+      ]
+    },
+    {
+      "id": "h09",
+      "query": "restore encrypted knowledge using password and integrity check",
+      "relevant": [
+        "i"
+      ]
+    },
+    {
+      "id": "h10",
+      "query": "predeclared inclusion rules for literature synthesis",
+      "relevant": [
+        "j"
+      ]
+    },
+    {
+      "id": "h11",
+      "query": "research participants should be free to change their minds",
+      "relevant": [
+        "k"
+      ]
+    },
+    {
+      "id": "h12",
+      "query": "hand movement therapy with reflection",
+      "relevant": [
+        "l"
+      ]
+    },
+    {
+      "id": "h13",
+      "query": "record trial outcomes before enrolling participants",
+      "relevant": [
+        "m"
+      ]
+    },
+    {
+      "id": "h14",
+      "query": "graph disagreement between sources does not settle truth",
+      "relevant": [
+        "n"
+      ]
+    },
+    {
+      "id": "h15",
+      "query": "detect dangerous file paths in compressed archive",
+      "relevant": [
+        "o"
+      ]
+    },
+    {
+      "id": "h16",
+      "query": "old backup still uses previous encryption secret",
+      "relevant": [
+        "p"
+      ]
+    },
+    {
+      "id": "h17",
+      "query": "does memory screening establish dementia",
+      "relevant": [
+        "q"
+      ]
+    },
+    {
+      "id": "h18",
+      "query": "recheck agent permission immediately before acting",
+      "relevant": [
+        "r"
+      ]
+    },
+    {
+      "id": "h19",
+      "query": "a missing sensor reading is not zero",
+      "relevant": [
+        "s"
+      ]
+    },
+    {
+      "id": "h20",
+      "query": "document therapy session duration and frequency",
+      "relevant": [
+        "t"
+      ]
+    },
+    {
+      "id": "h21",
+      "query": "ratio of occupied to available beds",
+      "relevant": [
+        "u"
+      ]
+    },
+    {
+      "id": "h22",
+      "query": "report a patient fall during a session",
+      "relevant": [
+        "v"
+      ]
+    },
+    {
+      "id": "h23",
+      "query": "traceable reference for instrument uncertainty",
+      "relevant": [
+        "w"
+      ]
+    },
+    {
+      "id": "h24",
+      "query": "recruitment feasibility rather than efficacy",
+      "relevant": [
+        "x"
+      ]
+    },
+    {
+      "id": "h25",
+      "query": "which device manufacturer sets the thermal limit",
+      "relevant": []
+    },
+    {
+      "id": "h26",
+      "query": "exact effect size in the gait trial",
+      "relevant": []
+    },
+    {
+      "id": "h27",
+      "query": "patient name who fell during treatment",
+      "relevant": []
+    },
+    {
+      "id": "h28",
+      "query": "what is the actual cash balance",
+      "relevant": []
+    },
+    {
+      "id": "h29",
+      "query": "what specific passphrase unlocks the backup",
+      "relevant": []
+    },
+    {
+      "id": "h30",
+      "query": "who owns the access token",
+      "relevant": []
+    },
+    {
+      "id": "h31",
+      "query": "is the positive gait study methodologically superior",
+      "relevant": []
+    },
+    {
+      "id": "h32",
+      "query": "how many participants enrolled in the registered trial",
+      "relevant": []
+    },
+    {
+      "id": "h33",
+      "query": "which precise temperature triggers battery shutdown",
+      "relevant": []
+    },
+    {
+      "id": "h34",
+      "query": "what is the hospital's actual bed occupancy rate",
+      "relevant": []
+    },
+    {
+      "id": "h35",
+      "query": "orbit of a distant comet",
+      "relevant": []
+    },
+    {
+      "id": "h36",
+      "query": "recipe for apple pie",
+      "relevant": []
+    }
+  ]
+}
