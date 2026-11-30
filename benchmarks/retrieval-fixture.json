@@ -1,0 +1,288 @@
+{
+  "description": "Frozen synthetic, hand-authored diagnostic benchmark; not external or representative; q19-q20 unanswerable, q13-q14 negation stress; no tuning after evaluation.",
+  "records": [
+    {
+      "id": "d01",
+      "title": "Gait recovery",
+      "body": "Ambulation training following cerebrovascular injury focuses on step symmetry, walking speed and endurance.",
+      "source": "synthetic:d01",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d02",
+      "title": "Hand recovery",
+      "body": "Mirror therapy and finger extension exercises support upper limb rehabilitation after stroke.",
+      "source": "synthetic:d02",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d03",
+      "title": "Financial controls",
+      "body": "Quarterly revenue forecast, cash runway, working capital and operating expenditure.",
+      "source": "synthetic:d03",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d04",
+      "title": "Agent memory",
+      "body": "Persistent context stores earlier commitments, decision rationale and historical conversations across sessions.",
+      "source": "synthetic:d04",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d05",
+      "title": "Safety certificate",
+      "body": "Execution is prohibited when braking distance exceeds the recoverable region; uncertainty triggers abstention.",
+      "source": "synthetic:d05",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d06",
+      "title": "Evidence provenance",
+      "body": "A signed assertion records source identity, observation date and document content; signatures do not establish truth.",
+      "source": "synthetic:d06",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d07",
+      "title": "Encrypted storage",
+      "body": "Authenticated encryption protects stored records; passphrase rotation re-encrypts the database with a fresh key.",
+      "source": "synthetic:d07",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d08",
+      "title": "Conference planning",
+      "body": "Abstract submissions, programme committee, invited speakers, registration and scientific sessions.",
+      "source": "synthetic:d08",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d09",
+      "title": "Robotic assistance",
+      "body": "An exoskeleton supplies assistive torque during walking practice for people with impaired mobility.",
+      "source": "synthetic:d09",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d10",
+      "title": "Contradictory studies",
+      "body": "Conflicting clinical outcomes remain unresolved until methodological differences and effect estimates are evaluated.",
+      "source": "synthetic:d10",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d11",
+      "title": "Database concurrency",
+      "body": "Compare-and-swap transactions reject stale writers and preserve the previous committed state on abort.",
+      "source": "synthetic:d11",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d12",
+      "title": "Archive import",
+      "body": "A ZIP manifest enumerates Markdown files, CSV tables and attachment checksums; unsafe paths are rejected.",
+      "source": "synthetic:d12",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d13",
+      "title": "Negative trial",
+      "body": "No significant improvement in gait speed was observed compared with the control group.",
+      "source": "synthetic:d13",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d14",
+      "title": "Positive trial",
+      "body": "A statistically significant improvement in gait speed was observed compared with the control group.",
+      "source": "synthetic:d14",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d15",
+      "title": "Authority revocation",
+      "body": "An expired or revoked access grant prevents subsequent retrieval requests; previous disclosures cannot be recalled.",
+      "source": "synthetic:d15",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d16",
+      "title": "Visual canvas",
+      "body": "Spatial cards and directed edges represent research projects, documents and decisions.",
+      "source": "synthetic:d16",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d17",
+      "title": "Memory impairment",
+      "body": "Cognitive decline can impair recall and everyday activities; occupational therapy provides compensatory strategies.",
+      "source": "synthetic:d17",
+      "kind": "document",
+      "status": "draft"
+    },
+    {
+      "id": "d18",
+      "title": "Key replacement",
+      "body": "A new passphrase does not make older exported encrypted files unreadable with their original password.",
+      "source": "synthetic:d18",
+      "kind": "document",
+      "status": "draft"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "query": "walking rehabilitation after a brain infarct",
+      "relevant": [
+        "d01"
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "improving grasp through reflected movement",
+      "relevant": [
+        "d02"
+      ]
+    },
+    {
+      "id": "q03",
+      "query": "how many months can the company continue spending",
+      "relevant": [
+        "d03"
+      ]
+    },
+    {
+      "id": "q04",
+      "query": "remembering commitments from a previous conversation",
+      "relevant": [
+        "d04"
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "when should a robot refuse an unsafe movement",
+      "relevant": [
+        "d05"
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "does cryptographic signing prove a research claim is correct",
+      "relevant": [
+        "d06"
+      ]
+    },
+    {
+      "id": "q07",
+      "query": "changing the password used to protect saved knowledge",
+      "relevant": [
+        "d07",
+        "d18"
+      ]
+    },
+    {
+      "id": "q08",
+      "query": "organising invited lecturers and conference submissions",
+      "relevant": [
+        "d08"
+      ]
+    },
+    {
+      "id": "q09",
+      "query": "wearable robotic support for walking",
+      "relevant": [
+        "d09"
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "research papers disagree on treatment effects",
+      "relevant": [
+        "d10"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "two browser tabs attempt to save the same version",
+      "relevant": [
+        "d11"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "importing a compressed collection of notes and tables",
+      "relevant": [
+        "d12"
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "trial found no significant improvement in walking speed",
+      "relevant": [
+        "d13"
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "trial found significant improvement in walking speed",
+      "relevant": [
+        "d14"
+      ]
+    },
+    {
+      "id": "q15",
+      "query": "stop future AI searches after cancelling permission",
+      "relevant": [
+        "d15"
+      ]
+    },
+    {
+      "id": "q16",
+      "query": "visual representation of connected documents",
+      "relevant": [
+        "d16"
+      ]
+    },
+    {
+      "id": "q17",
+      "query": "memory problems in older people",
+      "relevant": [
+        "d17"
+      ]
+    },
+    {
+      "id": "q18",
+      "query": "password change leaves old encrypted backups accessible",
+      "relevant": [
+        "d18"
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "orbital telescope mirror alignment",
+      "relevant": []
+    },
+    {
+      "id": "q20",
+      "query": "recipe for lemon sorbet",
+      "relevant": []
+    }
+  ]
+}
