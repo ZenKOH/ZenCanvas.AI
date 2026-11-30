@@ -14,7 +14,7 @@ def create(path):
         c.executescript("CREATE TABLE grants(token TEXT PRIMARY KEY,expires REAL,revoked INTEGER,used INTEGER,binding TEXT);CREATE TABLE receipts(id INTEGER PRIMARY KEY,binding TEXT UNIQUE,at REAL);")
 def tokenhash(t):return hashlib.sha256(t.encode()).hexdigest()
 def issue(path,review,ttl,confirmation):
-    if confirmation!="AUTHORISE LOCAL REVIEW RECEIPT" or review.get("accepted") is not True or type(ttl) is not int or not 1<=ttl<=900 or review.get("evidence_digest")!=digest([review.get("claim"),review.get("citations")]):raise ValueError("invalid reviewed claim or approval")
+    if not isinstance(review,dict) or not isinstance(review.get("claim"),str) or not review["claim"].strip() or not isinstance(review.get("citations"),list) or not 1<=len(review["citations"])<=10 or any(not isinstance(c,dict) for c in review["citations"]) or confirmation!="AUTHORISE LOCAL REVIEW RECEIPT" or review.get("accepted") is not True or type(ttl) is not int or not 1<=ttl<=900 or review.get("evidence_digest")!=digest([review.get("claim"),review.get("citations")]):raise ValueError("invalid reviewed claim or approval")
     t=secrets.token_urlsafe(32);binding=digest(review)
     with closing(connect(path)) as c:c.execute("INSERT INTO grants VALUES(?,?,0,0,?)",(tokenhash(t),time.time()+ttl,binding))
     return t
