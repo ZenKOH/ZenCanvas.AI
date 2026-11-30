@@ -35,4 +35,11 @@ class Tests(unittest.TestCase):
         with closing(connect(self.db)) as c:
             b=c.execute("SELECT cipher FROM state").fetchone()[0];c.execute("UPDATE state SET cipher=?",(b[:-1]+bytes([b[-1]^1]),))
         with self.assertRaises(Exception):self.consume(t)
+    def test_pending_window_rollback_ambiguity_preserved(self):
+        t=self.issue();old=self.db.with_name("old.db");shutil.copyfile(self.db,old)
+        with self.assertRaises(RuntimeError):self.consume(t,"after")
+        shutil.copyfile(old,self.db)
+        # Pending old endpoint is indistinguishable from a precommit crash.
+        self.assertEqual(R.recover_only(self.db,self.j,self.key,self.vid)["receipt_count"],0)
+        self.assertTrue(self.consume(t))
 if __name__=="__main__":unittest.main(verbosity=2)
