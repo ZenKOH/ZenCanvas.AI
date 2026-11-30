@@ -35,4 +35,19 @@ class Tests(unittest.TestCase):
             p=Path(tmp)/"n.zip"
             with zipfile.ZipFile(p,"w") as z:z.writestr("../evil.md","x")
             with self.assertRaises(ValueError):n.read_archive(p)
+    def test_audit_snapshot_nonobject_fails_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"bad.json"
+            p.write_text("[]")
+            with self.assertRaises(ValueError):m.load_snapshot(p)
+    def test_audit_alias_paths_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"n.zip"
+            with zipfile.ZipFile(p,"w") as z:
+                z.writestr("Folder/Page.md","one")
+                z.writestr("Folder/./Page.md","two")
+            with self.assertRaises(ValueError):n.read_archive(p)
+    def test_audit_malformed_rpc_id(self):
+        r=m.dispatch({"jsonrpc":"2.0","id":{},"method":"tools/list"},[])
+        self.assertEqual(r["error"]["code"],-32600)
 if __name__=="__main__":unittest.main(verbosity=2)
