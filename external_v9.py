@@ -6,7 +6,7 @@ from semantic_retrieval import sha
 from nli_v7 import NLI
 MODEL="cross-encoder/nli-deberta-v3-small"
 REV_D="98f45e15fc3e6c918f51a7e858cda1139cbc9e59"
-SNLI="a3e210cb0c45836fc2a7ba0742e0ecf0ed233c75"
+SNLI="cdb5c3d"
 SNFILE="plain_text/validation-00000-of-00001.parquet"
 FILES=("tokenizer.json","config.json","onnx/model.onnx")
 def setup(root):
