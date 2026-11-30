@@ -21,17 +21,19 @@ jobs:
           python-version: '3.12'
       - run: python v4_python_test.py
       - run: python v5_python_test.py
+      - run: python v6_python_test.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - name: Run browser scenarios
         run: |
-          python -m http.server 8000 --bind 127.0.0.1 > /tmp/zencanvas-server.log 2>&1 &
+          python serve_local.py --port 8000 > /tmp/zencanvas-server.log 2>&1 &
           trap 'kill $!' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           python browser_test.py
           python v3_browser_test.py
           python v4_browser_test.py
           python v5_browser_test.py
+          python v6_browser_test.py
   semantic:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -51,8 +53,20 @@ jobs:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
         run: python benchmark_semantic.py --model-dir /tmp/zen-model --output semantic-results.json
+      - name: Execute calibrated selective retrieval benchmark
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python benchmark_evidential.py --model-dir /tmp/zen-model --output evidential-results.json
+      - name: Verify actual neural citations and contradiction gate
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python evidence_smoke.py --model-dir /tmp/zen-model --results evidential-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: semantic-results
-          path: semantic-results.json
+          path: |
+            semantic-results.json
+            evidential-results.json

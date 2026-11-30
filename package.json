@@ -1,11 +1,11 @@
 {
   "name": "zencanvas-ai",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Independent local-first knowledge workspace",
   "scripts": {
-    "test": "node --test test.js v2.test.js v3.test.js v4.test.js v5.test.js",
-    "check": "node --check core.js && node --check v2.js && node --check app.js && node --check v3.js && node --check store.js && node --check v3-app.js && node --check v4.js && node --check v4-app.js && node --check v5.js && node --check v5-app.js && npm test",
+    "test": "node --test test.js v2.test.js v3.test.js v4.test.js v5.test.js v6.test.js",
+    "check": "node --check core.js && node --check v2.js && node --check app.js && node --check v3.js && node --check store.js && node --check v3-app.js && node --check v4.js && node --check v4-app.js && node --check v5.js && node --check v5-app.js && node --check v6.js && node --check v6-app.js && node --check vault_bridge.js && npm test",
     "benchmark": "node benchmark.js",
     "benchmark:v4": "node v4_benchmark.js"
   },
