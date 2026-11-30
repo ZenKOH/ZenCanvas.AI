@@ -34,7 +34,9 @@ def load(root):
             r=json.loads(line);label=r.get("label_after")
             label=label.strip().upper().replace(" ","_") if isinstance(label,str) else ""
             labels[label]=labels.get(label,0)+1
-            if label not in ("SUPPORTS","REFUTES","NOT_ENOUGH","NOT_ENOUGH_INFO","NOT_ENOUGH_INFORMATION","NOT_ENOUGH_EVIDENCE"):malformed+=1;continue
+            if label not in ("ENOUGH_--_IRRELEVANT","ENOUGH_--_REPEATED","NOT_ENOUGH"):malformed+=1;continue
+            before=r.get("label_before")
+            if before not in ("SUPPORTS","REFUTES"):malformed+=1;continue
             evidence=r.get("evidence")
             if not isinstance(evidence,list) or not isinstance(r.get("claim"),str):malformed+=1;continue
             # Published evidence entries are [title, sentence] or lists of strings.
@@ -43,7 +45,7 @@ def load(root):
                 if isinstance(e,str):pieces.append(e)
                 elif isinstance(e,list) and all(isinstance(x,str) for x in e):pieces.append(" ".join(e))
                 else:raise ValueError("unexpected evidence shape")
-            rows.append((i," ".join(pieces),r["claim"],label=="SUPPORTS"))
+            rows.append((i," ".join(pieces),r["claim"],label.startswith("ENOUGH_") and before=="SUPPORTS"))
         if len(rows)<150:raise ValueError(f"{name} insufficient valid annotated pairs: {len(rows)}, labels {labels}")
         out[name]=sample(rows,150);meta[name]={"sha256":sha(p),"labels":labels,"malformed":malformed,"valid":len(rows)}
     return out,meta
