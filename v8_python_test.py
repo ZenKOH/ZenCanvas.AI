@@ -37,4 +37,20 @@ class Tests(unittest.TestCase):
         f=json.loads(Path("benchmarks/planning-v8.json").read_text());r=[solve(s) for s in f]
         self.assertTrue(any(x["ambiguous_classes"] for x in r))
         self.assertTrue(all(x["policies"]["exact"]["utility"]>=x["policies"]["best_static"]["utility"]-1e-9 for x in r))
+    def test_restricted_decomposition_requires_complete_coverage(self):
+        from independent_v8 import decompose
+        text="At Clinic A, walking speed was 0.8 m/s in 2026-Q1."
+        result=decompose(text);self.assertTrue(result["complete"]);self.assertEqual(result["requirements"],[self.q])
+        self.assertFalse(decompose(text+" AND it was better than usual care.")["complete"])
+        self.assertFalse(decompose("The treatment was effective.")["complete"])
+        self.assertTrue(decompose(text+" AND At Clinic A, grip strength was not 20 kg in 2026-Q1.")["complete"])
+    def test_independent_checker_conflict_and_frozen_fixture(self):
+        from independent_v8 import independent_support
+        from requirements_v7 import assess
+        self.assertTrue(independent_support(self.rows,[self.q]))
+        bad={**self.rows[0],"id":"b","body":self.rows[0]["body"].replace("0.8","1.2")}
+        self.assertFalse(independent_support(self.rows+[bad],[self.q]))
+        f=json.loads(Path("benchmarks/sufficiency-fixture.json").read_text())
+        for c in f["calibration"]+f["heldout"]:
+            self.assertEqual(independent_support(c["initial"],c["requirements"]),assess(c["requirements"],c["initial"])["sufficient"],c["id"])
 if __name__=="__main__":unittest.main(verbosity=2)
