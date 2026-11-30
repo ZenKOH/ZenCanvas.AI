@@ -16,8 +16,10 @@ def seal(key,g,state):
     nonce=os.urandom(12)
     return nonce+AESGCM(key).encrypt(nonce,raw,("zencanvas-v8:"+str(g)).encode())
 def open_state(c,key):
-    keycheck(key);g,b=c.execute("SELECT generation,cipher FROM state WHERE id=1").fetchone()
-    if type(g) is not int or g<1 or not 28<=len(b)<=MAX+28:raise ValueError("invalid state")
+    keycheck(key);row=c.execute("SELECT generation,cipher FROM state WHERE id=1").fetchone()
+    if row is None:raise ValueError("missing state")
+    g,b=row
+    if type(g) is not int or g<1 or not isinstance(b,bytes) or not 28<=len(b)<=MAX+28:raise ValueError("invalid state")
     return g,json.loads(AESGCM(key).decrypt(b[:12],b[12:],("zencanvas-v8:"+str(g)).encode()))
 def save(c,key,g,s):
     c.execute("UPDATE state SET generation=?,cipher=? WHERE id=1",(g+1,seal(key,g+1,s)))
@@ -56,6 +58,7 @@ def revoke(path,key,t):
         s["grants"][tokenhash(t)]["revoked"]=True;save(c,key,g,s);c.commit();return True
 def consume(path,key,t,clock=time.time):
     from cryptography.exceptions import InvalidTag
+    if not isinstance(t,str) or not 1<=len(t)<=256:return False
     try:
         with closing(connect(path)) as c:
             c.execute("BEGIN IMMEDIATE");g,s=open_state(c,key);k=tokenhash(t);r=s["grants"].get(k);now=clock()
