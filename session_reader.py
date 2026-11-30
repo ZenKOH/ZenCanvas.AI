@@ -1,5 +1,5 @@
 """Local revocable session reader. Plaintext approved scope; no live vault access."""
-import argparse, json, os, secrets, sqlite3, sys, time
+import argparse, json, os, secrets, sqlite3, sys, time, math
 from pathlib import Path
 from contextlib import closing
 from mcp_reader import load_snapshot,dispatch,MAX_LINE
@@ -31,8 +31,11 @@ def request(path,token,msg,clock=time.time):
         with closing(connect(path)) as c:
             c.execute("BEGIN IMMEDIATE")
             row=c.execute("SELECT expires,revoked,records FROM grant_state WHERE token_hash=?",(hashlib.sha256(token.encode()).hexdigest(),)).fetchone()
-            if not row or row[1] or clock()>=row[0]:c.rollback();return deny()
+            t=clock()
+            if not row or row[1] or not math.isfinite(t) or t>=row[0]:c.rollback();return deny()
             reply=dispatch(msg,json.loads(row[2]))
+            t2=clock()
+            if not math.isfinite(t2) or t2<t or t2>=row[0]:c.rollback();return deny()
             c.commit()
             return reply
     except (OSError,ValueError,sqlite3.Error):return deny()
