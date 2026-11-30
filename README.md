@@ -1,44 +1,41 @@
-# ZenCanvas.AI v0.3 — Persistent Knowledge Graph, Evidence Provenance & Transactional Storage
+# ZenCanvas.AI v0.4 — Governed Knowledge, Semantic Retrieval & Agent Interoperability
 
-Experimental local-first workspace. Open the existing v0.2 interface at index.html and v0.3 at v3.html. Both remain available. v0.3 migrates once from the unchanged v2 or v1 localStorage data into a separate IndexedDB database. They do not synchronize. Export legacy data first; use the same origin and browser profile. No sensitive data, authentication, encryption, concurrent collaborative editing or independent evidence verification.
+Experimental separate governed vault; open v4.html at http://127.0.0.1:8000/v4.html after running python3 -m http.server 8000 --bind 127.0.0.1. v3.html and index.html remain available. Export a disposable legacy backup first, then import it into the v4 page. v4 stores AES-GCM ciphertext in its own IndexedDB database; it does NOT encrypt or delete legacy plaintext databases. Vault is a read-only inspection and export prototype, not yet an encrypted editing environment. Use fictional data only. No external network calls by the vault; host page has restrictive CSP. Browser memory, OS swap, extensions and plaintext source/export files are not protected. Passphrase loss is unrecoverable. No paid service or third-party runtime dependencies.
 
-## Run
-```sh
-git clone -b feat/v0.3-transactional-knowledge https://github.com/ZenKOH/ZenCanvas.AI.git
-cd ZenCanvas.AI
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-Open http://127.0.0.1:8000/v3.html. No runtime dependencies. See docs/AUDIT-v0.2.md for inherited findings.
-
-## ZC scope and acceptance boundaries
-| ID | Implemented candidate | Limit |
+## ZC-13–24 implementation boundaries
+| ID | Candidate | Outstanding |
 |---|---|---|
-| ZC-01 | IndexedDB single-record readwrite transaction + generation CAS | Not distributed sync; entire workspace per commit |
-| ZC-02 | Persistent line-block IDs, explicit structured edit/reorder | Raw Markdown reconciliation heuristic, ambiguous duplicate lines |
-| ZC-03 | Directed typed relationships with endpoint validation | Separate from legacy links and canvas edges |
-| ZC-04 | Clickable SVG graph and relationship list | Diagram first 60 records, list full; no force layout |
-| ZC-05 | Source, observation date, provenance note; source changes invalidate | Manually recorded, no authenticated source acquisition |
-| ZC-06 | Prior document text/title on changes/deletion; restore | Bounded 200 revisions / 2M serialized characters, oldest pruned; not immutable |
-| ZC-07 | SHA-256 backup envelope, schema validation, legacy import | Integrity not authenticity; unsigned legacy allowed; no overwrite of corrupt DB |
-| ZC-08 | Multi-file Markdown import, including Notion exported Markdown | No ZIP, CSV, assets, links rewrite or live Notion API |
-| ZC-09 | Token index and deterministic overlap ranking | Rebuilt per query, no semantic retrieval |
-| ZC-10 | Model-independent pure retrieval function G.retrieve(raw,query,limit) | Read-only module contract, no external agent integration or auth |
-| ZC-11 | Concurrent CAS, injected rollback, invalid DB preservation, stale tab test | No power-loss or cross-device tests |
-| ZC-12 | Deterministic synthetic 100/500/2000-record model benchmark | No browser rendering latency, memory or disk I/O benchmark |
+| ZC-13 | v3 deleted-record recovery and atomic writes; legacy backup import | Complete graph, canvas and provenance restoration; older partial revisions; retention |
+| ZC-14 | AES-256-GCM, PBKDF2-SHA256 600000 iterations, random salt/nonce; encrypted vault UI | Editing in encrypted vault, key lifecycle review, independent security audit |
+| ZC-15 | ECDSA P-256 evidence statement signing and explicit fingerprint trust check | Identity verification, persistent signing key management, UI |
+| ZC-16 | Unresolved typed contradiction register | Adjudication workflow and versioned resolution |
+| ZC-17 | Bounded offline ZIP Markdown/CSV import and SHA-256 asset manifest | Attachments not ingested, database semantics, link reconstruction and nested exports |
+| ZC-18 | Lexical + small transparent domain synonym/concept expansion | Genuine embedding-based semantic retrieval and relevance evaluation |
+| ZC-19 | Injectable local retrieval adapter contract | No actual LLM/provider connection, no arbitrary execution |
+| ZC-20 | Python stdlib MCP stdio reader, one read-only tool | Full client conformance testing and live vault connection |
+| ZC-21 | Explicit record selection and phrase confirmation; no write tools | Roles, revocation of previously exported copies, independent policy engine |
+| ZC-22 | Portable scoped snapshot with typed relationships and provenance | No live ZenOS or Zenesis integration |
+| ZC-23 | Adversarial model, archive, authority and real browser tests | Independent third-party security review |
+| ZC-24 | 20 timed retrieval trials after 5 warmups at 100/500/2000 records | Browser rendering, storage I/O, memory and representative real data |
 
-Legacy workspace undo/redo and named checkpoints cover legacy state, not new typed relationships/provenance. v3 uses session undo and persistent bounded document history; deleted records' revisions remain until retention pruning, but no deleted-record recovery UI. Recovery from a corrupt database is intentionally blocked: preserve the database, export available data, and use a fresh browser profile to import a verified backup. Writes are asynchronous; wait for Saved locally before closing. Stale writers are paused rather than silently rebased. Unsaved drafts are exportable when valid. SHA-256 detects alteration but an attacker can recompute it.
+## Agent interoperability
+Select records in the vault, type EXPORT READ ONLY, and download the plaintext snapshot. Only selected records and edges with both endpoints selected are exported. The snapshot is not encrypted, signed or revocable; keep it private. The MCP reader loads only that file at process startup, no write tools and no network listener. Treat retrieved content as untrusted. Configure a compatible MCP stdio client with command python3 and args [absolute path to mcp_reader.py, --snapshot, absolute path to selected snapshot, --approve-read-only]. Client configuration and actual client integration are not verified. Stop the process and remove the file when access is no longer needed; copies already made cannot be revoked.
+
+## Offline Notion import
+python3 notion_import.py exported.zip workspace.json
+Produces a v1 workspace and separate asset hash manifest; no archive extraction. Keep original archive. Import workspace.json into vault. Import is not full fidelity; CSV is raw text.
 
 ## Tests
-```sh
 npm run check
 npm run benchmark
+npm run benchmark:v4
+python3 v4_python_test.py
 python3 -m pip install playwright==1.51.0
 python3 -m playwright install chromium
-# server running:
+# with loopback server running:
 python3 browser_test.py
 python3 v3_browser_test.py
-```
-GitHub Actions executes both model and browser suites plus synthetic benchmark. See exact PR CI logs; do not infer passing status from test existence.
+python3 v4_browser_test.py
 
-## Release controls
-v0.2 manual Safari and real export migration remain unmet; do not merge either release until the respective acceptance gates pass. No outbound license selected; no AFFiNE implementation copied. Repository public, use fictional test data only.
+## Release gates
+See docs/AUDIT-v0.2.md and docs/AUDIT-v0.3.md. Manual macOS Safari and actual user workspace migration remain unmet. Do not merge v0.3 or v0.4 before prior gates and new acceptance requirements pass. Public repository: never commit private snapshots or keys. Original code; no AFFiNE code incorporated; outbound license not selected.
