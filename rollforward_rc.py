@@ -24,6 +24,7 @@ def recover(c,journal,key,vid):
     R.write_j(journal,key,{"vault":vid,"phase":"final","current":j["new"]})
     c.execute("BEGIN IMMEDIATE");return ng,new,s
 def transact(db,journal,key,vid,change,crash=None):
+    if crash not in (None,"before_stage","before","after"):raise ValueError("invalid crash selector")
     with R.locked(journal),closing(connect(db)) as c:
         c.execute("PRAGMA synchronous=FULL");c.execute("BEGIN IMMEDIATE")
         g,b,s=recover(c,journal,key,vid);result=change(s)
