@@ -1,6 +1,6 @@
 # ZenCanvas.AI v0.5 — Governed Intelligence & Operational Continuity
 
-Experimental, not production or clinical software. Run `python3 -m http.server 8000 --bind 127.0.0.1` from this repo and open http://127.0.0.1:8000/v5.html. Legacy index.html, v3.html and v4.html remain separate. Import only a disposable v1/v2 backup, checksummed v3 backup, encrypted v4 or v5 backup into a fresh v5 profile. The old database and backup are NOT encrypted or erased. No automatic data migration or sync. Explicit Save commits encrypted state, not each keystroke. Do not close until saved. Export ciphertext regularly. Passphrase loss is unrecoverable.
+Experimental, not production or clinical software. Run `python3 serve_local.py --port 8000` from this repo and open http://127.0.0.1:8000/v5.html. Legacy index.html, v3.html and v4.html remain separate. Import only a disposable v1/v2 backup, checksummed v3 backup, encrypted v4 or v5 backup into a fresh v5 profile. The old database and backup are NOT encrypted or erased. No automatic data migration or sync. Explicit Save commits encrypted state, not each keystroke. Do not close until saved. Export ciphertext regularly. Passphrase loss is unrecoverable.
 
 ## ZC-25–36 scope
 | ID | Candidate | Remaining limit |
@@ -48,3 +48,6 @@ npm run check; npm run benchmark; npm run benchmark:v4; python3 v4_python_test.p
 
 ## Release gate
 All prior manual acceptance gates and outstanding ZC-01–24 limitations are retained in docs/AUDIT-v0.2.md, docs/AUDIT-v0.3.md, docs/AUDIT-v0.4.md. Do not merge until gates pass. Original code; no outbound project licence selected. Public repository; never commit private records, credentials, snapshots or model binaries.
+
+## Follow-up audit
+Use the allowlist-only local server, not the generic directory server, to avoid exposing backups, model caches, and session databases over HTTP. See docs/AUDIT-v0.5.md. Existing source and exports remain separate from the encrypted vault.
