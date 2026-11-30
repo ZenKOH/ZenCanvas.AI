@@ -32,4 +32,17 @@ class Tests(unittest.TestCase):
         new=A.anchored_consume(self.db,self.key,t,anchor,self.identity);self.assertIsNotNone(new)
         self.assertIsNone(A.anchored_consume(self.db,self.key,t,anchor,self.identity))
         self.assertIsNone(A.anchored_consume(self.db,self.key,t,new,self.identity))
+    def test_audit_anchor_boolean_generation(self):
+        # generation 2 after issue; Python bool equality is exposed at generation 1
+        anchor=A.checkpoint(self.db,self.key,self.identity)
+        self.assertIs(type(anchor["generation"]),int)
+        self.assertIsNone(A.anchored_consume(self.db,self.key,"x",{**anchor,"generation":True},self.identity))
+    def test_audit_checkpoint_identity_hex(self):
+        with self.assertRaises(ValueError):A.checkpoint(self.db,self.key,"z"*64)
+    def test_audit_malformed_anchor_generation(self):
+        t=self.issue(self.db);anchor=A.checkpoint(self.db,self.key,self.identity)
+        self.assertIsNone(A.anchored_consume(self.db,self.key,t,{**anchor,"generation":float(anchor["generation"])},self.identity))
+    def test_audit_nonfinite_policy_weights(self):
+        from planning_v9 import policy
+        with self.assertRaises(ValueError):policy([float("nan")]*16,"exact")
 if __name__=="__main__":unittest.main(verbosity=2)
