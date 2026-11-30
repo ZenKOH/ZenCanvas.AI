@@ -1,7 +1,7 @@
 """Exact finite Bayesian planning under joint-distribution misspecification."""
 from itertools import product,permutations
 from functools import lru_cache
-import json
+import json,math
 from pathlib import Path
 A=(0,1,2);C=(.04,.04,.15)
 W=list(product((0,1),repeat=4))
@@ -15,6 +15,8 @@ def distribution(rel,prior=.5,copy=False):
     assert abs(sum(weights)-1)<1e-9
     return tuple(weights)
 def policy(weights,mode,order=()):
+    if len(weights)!=len(W) or any(not math.isfinite(p) or p<0 for p in weights) or abs(sum(weights)-1)>1e-9:raise ValueError('invalid probability model')
+    if mode not in ('none','forced','fixed','greedy','exact'):raise ValueError('invalid policy mode')
     def mass(h):return sum(p for w,p in zip(W,weights) if all(w[a+1]==v for a,v in h))
     def stop(h):
         z=mass(h)
