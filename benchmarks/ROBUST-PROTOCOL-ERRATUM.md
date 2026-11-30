@@ -1,0 +1,2 @@
+# Source-only erratum before external inference
+Original frozen SNLI revision a3e210c predates Parquet conversion and returned HTTP 404 in CI 46344779559. Pin replacement to the published Parquet conversion commit cdb5c3d (2024-03-06), same SNLI validation file, original hash split, counts, models, thresholds and gates unchanged. No external scores had been produced. Retain failed run. Planning results already executed are unchanged.

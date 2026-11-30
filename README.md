@@ -1,32 +1,27 @@
-# ZenCanvas.AI v0.8 — Evidence Identifiability & Counterfactual Information Acquisition
-Experimental offline research; no production or clinical use. v0.6 browser remains separate. Prior source, protocols and results retained. No paid API. No external execution tools.
-
-| ID | Candidate | Remaining limitation |
+# ZenCanvas.AI v0.9 — Robust Evidential Reasoning & Model-Uncertainty Assurance
+Experimental offline research. All previous release gates remain. No clinical or production use; no external action tools, no paid API.
+| ID | Candidate | Residual limitation |
 |---|---|---|
-| ZC-61 | Pinned external GLUE RTE labelled pairs | One corpus, model training overlap unknown |
-| ZC-62 | Restricted clause parser with explicit unparsed-clause reporting | Arbitrary natural-language decomposition remains unimplemented |
-| ZC-63 | Unstructured lexical containment, numeric and negation veto vs NLI | No robust entity binding or contextual temporal extraction |
-| ZC-64 | Finite worlds with identical observations and different truth | Synthetic only |
-| ZC-65 | Exact observational equivalence classes and ambiguity detection | Assumes known finite world support |
-| ZC-66 | Horizon-two adaptive expected utility planning | Not scalable, deterministic observation model |
-| ZC-67 | Positive, zero and negative net acquisition value | Cost and loss assumptions stipulated |
-| ZC-68 | No-acquisition, forced, best fixed subset, greedy and exact adaptive comparators | No independent real-world planning validation |
-| ZC-69 | Calibration thresholds and heldout Wilson intervals and risk-coverage curve | Descriptive intervals, no distribution-free guarantee |
-| ZC-70 | AES-GCM encrypted evidence/grants/receipt state in SQLite | External key, whole state, no browser coupling |
-| ZC-71 | Recomputed certificate, separate restricted-grammar checker and atomic single-use receipt | Shared semantic assumptions; not independently certified or truth verification |
-| ZC-72 | Frozen protocol, historical replay, external and local regression jobs | Manual Safari, actual migration, independent security review open |
+| ZC-73 | Published RTE replay and SNLI validation subset | Only two corpora; model training overlap possible |
+| ZC-74 | Inherited restricted parser and unparsed clause reporting | Independent completeness labels and unrestricted decomposition not implemented |
+| ZC-75 | Numeric/negation veto and restricted contextual verifier | No general entity/temporal grounding |
+| ZC-76 | MiniLM versus pinned DeBERTa-v3-small ONNX | Larger candidate not presumed better |
+| ZC-77 | Within-corpus and cross-corpus threshold transfer | Limited shifts; no guaranteed calibration |
+| ZC-78 | Wilson upper bound calibration and heldout risk/coverage intervals | Descriptive, not selection-adjusted or independent training guarantee |
+| ZC-79 | Joint-distribution uncertainty mixture, exact finite inference | Known finite models, not estimated from real data |
+| ZC-80 | Exhaustive fixed-order adaptive stopping and exact adaptive planner | Three actions, oracle comparator not deployable |
+| ZC-81 | Dependent, inverted, degraded, unseen and prior-shift models | Synthetic distributions |
+| ZC-82 | Utility-dependent stopping and abstention | Not logical sufficiency, stipulated costs and losses |
+| ZC-83 | Reproduced v8 rollback and substitution, external exact checkpoint check | External custody; no atomic cross-file commit, checkpoint bootstrap trust |
+| ZC-84 | Frozen gates and historical replay | Manual Safari, real export migration, independent review open |
 
-Reproduce:
 ```sh
 python -m pip install -r requirements-semantic.txt -r requirements-v8.txt
 python nli_v7.py --setup --model-dir .zen-nli
-python external_v8.py --setup --model-dir .zen-nli --dataset-dir .zen-rte
-python external_v8.py --model-dir .zen-nli --dataset-dir .zen-rte
-python planning_v8.py
-python v8_python_test.py
+python external_v9.py --setup --root .zen-v9 --minilm .zen-nli
+python external_v9.py --root .zen-v9 --minilm .zen-nli
+python planning_v9.py
+python v9_python_test.py
 ```
-External dataset source: https://huggingface.co/datasets/nyu-mll/glue (RTE). See benchmarks/IDENTIFIABILITY-PROTOCOL.md for fixed acceptance gates. No raw external text in output. Planning uses a uniform finite prior and exact expected utility; logical identification is separate from Bayesian decisions. Negative net value refers to cost exceeding benefit, not negative intrinsic value of optional free information. No superiority presumed.
-
-Encrypted store accepts a 32-byte random external key; operator must securely retain it. AES-GCM authenticates generation and all evidence/grant/receipt content; whole-database rollback, key theft, local code, memory leakage, and browser integration remain outside scope. No external action. Do not commit private evidence or keys. See audit chain for ZC-01–60 residual limitations. All release gates remain in force. No outbound project licence selected.
-
-See docs/RESULTS-v0.8.md for executed gates and preserved negative findings.
+See benchmarks/ROBUST-PROTOCOL.md. No raw external text in outputs. DeBERTa Apache-2.0, full CPU ONNX; model cards name SNLI training, so validation is external to ZenCanvas but not guaranteed independent of training. The planner knows the joint distribution it assumes; mixture is Bayesian average, not minimax. True model oracle is only a reference. 
+Anchored receipt checks exact externally retained ciphertext digest/generation inside the database transaction. It does NOT change v8 encryption or prohibit unanchored v8 API usage; an operator must enforce the new interface. Identity is external metadata, not authenticated inside v8 ciphertext. The trusted operator must not regenerate anchors after suspected tampering; successful consume returns a new anchor for independent retention. Crash before anchor update denies future operation, not automatically recoverable. Rollback of both files, key theft and arbitrary local code remain outside scope. No automatic migration/browser integration. Prior audit chain reconciles ZC-01–72; unresolved requirements not waived. No outbound licence selected.
