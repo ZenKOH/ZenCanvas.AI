@@ -40,4 +40,13 @@ class Test(unittest.TestCase):
         self.assertIn("Welcome to ZenCanvas",r["result"]["content"][0]["text"])
         self.assertIn("error",L.request(db,token,req,vault,anchor,"incorrect passphrase"))
         S.revoke(db);self.assertIn("error",L.request(db,token,req,vault,anchor,"fictional passphrase"))
+    def test_audit_missing_review_flags(self):
+        result={"candidates":[self.c]}
+        self.assertFalse(E.review(self.rows,result,"claim",[self.c],"REVIEW CLAIM")["accepted"])
+    def test_audit_malformed_citation_fails_closed(self):
+        self.assertFalse(E.check_span(self.rows,None))
+    def test_audit_malformed_review_rejected_at_issue(self):
+        db=self.root/"bad.db";A.create(db)
+        bad={"accepted":True,"claim":"claim","citations":[],"evidence_digest":E.digest(["claim",[]])}
+        with self.assertRaises(ValueError):A.issue(db,bad,60,"AUTHORISE LOCAL REVIEW RECEIPT")
 if __name__=="__main__":unittest.main(verbosity=2)
