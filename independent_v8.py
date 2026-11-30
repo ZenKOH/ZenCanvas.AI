@@ -13,6 +13,8 @@ def decompose(text):
         m=CLAUSE.fullmatch(part)
         if not m:missing.append({"clause":i,"text":part});continue
         entity,metric,verb,value,unit,period=m.groups()
+        if not entity.strip() or not metric.strip() or any(len(v)>120 for v in (entity,metric,value,unit)):
+            missing.append({"clause":i,"text":part});continue
         out.append(dict(zip(FIELDS,(entity,metric,period,value,unit,"negated" if verb=="was not" else "affirmed"))))
     return {"requirements":out,"unparsed":missing,"complete":not missing and 1<=len(out)<=20,"scope":"restricted explicit claim language only"}
 def norm(x):return " ".join(x.casefold().split())
