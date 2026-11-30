@@ -12,8 +12,9 @@ def read_archive(path):
             name=info.filename;p=PurePosixPath(name)
             if "\\" in name or p.is_absolute() or ".." in p.parts or ":" in name or stat.S_ISLNK(info.external_attr>>16): raise ValueError("unsafe path")
             if info.is_dir(): continue
-            if name in seen: raise ValueError("duplicate path")
-            seen.add(name);total+=info.file_size
+            normalized=p.as_posix().casefold()
+            if normalized in seen: raise ValueError("duplicate path")
+            seen.add(normalized);total+=info.file_size
             if total>LIMIT or info.file_size>10_000_000 or info.file_size>max(1,info.compress_size)*1000: raise ValueError("archive limits exceeded")
             with z.open(info) as f: b=f.read(info.file_size+1)
             if len(b)!=info.file_size: raise ValueError("archive size mismatch")
