@@ -113,7 +113,7 @@ class BrowserTests(unittest.TestCase):
     def test_audit_failed_storage_visible(self):
         p=self.page
         self.open_example()
-        p.evaluate("Storage.prototype.setItem = function(){throw new Error('quota test')}")
+        p.evaluate("() => { Storage.prototype.setItem = function(){throw new Error('quota test')}; }")
         p.get_by_label("Block 1 text").fill("Unsaved draft")
         expect(p.locator("#save")).to_have_text("Not saved")
         expect(p.locator("#notice")).to_contain_text("quota test")
