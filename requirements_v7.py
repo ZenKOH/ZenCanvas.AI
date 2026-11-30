@@ -10,7 +10,7 @@ def norm(s):return " ".join(s.casefold().split())
 def value(s):
     try:
         d=Decimal(s)
-        if d.is_finite():return ("number",str(d.normalize()))
+        if d.is_finite():return ("number",d)
     except InvalidOperation:pass
     return ("text",norm(s))
 def validate_requirement(r):
