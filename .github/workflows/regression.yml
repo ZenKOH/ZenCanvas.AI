@@ -22,6 +22,7 @@ jobs:
       - run: python v4_python_test.py
       - run: python v5_python_test.py
       - run: python v6_python_test.py
+      - run: python v7_python_test.py
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - name: Run browser scenarios
@@ -63,6 +64,8 @@ jobs:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
         run: python evidence_smoke.py --model-dir /tmp/zen-model --results evidential-results.json
+      - name: Explore v0.6 observed threshold breakpoints (separate analysis)
+        run: python audit_calibration_v6.py --input evidential-results.json --output v6-exploratory.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -70,3 +73,28 @@ jobs:
           path: |
             semantic-results.json
             evidential-results.json
+            v6-exploratory.json
+  sufficiency:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-semantic.txt
+      - name: Download pinned NLI model
+        run: python nli_v7.py --setup --model-dir /tmp/zen-nli
+      - name: Execute local entailment and structured benchmark
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python benchmark_sufficiency.py --model-dir /tmp/zen-nli --output sufficiency-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sufficiency-results
+          path: sufficiency-results.json
