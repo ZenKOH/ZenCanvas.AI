@@ -1,53 +1,36 @@
-# ZenCanvas.AI v0.5 — Governed Intelligence & Operational Continuity
+# ZenCanvas.AI v0.6 — Evidential Intelligence & Controlled Agent Execution
 
-Experimental, not production or clinical software. Run `python3 serve_local.py --port 8000` from this repo and open http://127.0.0.1:8000/v5.html. Legacy index.html, v3.html and v4.html remain separate. Import only a disposable v1/v2 backup, checksummed v3 backup, encrypted v4 or v5 backup into a fresh v5 profile. The old database and backup are NOT encrypted or erased. No automatic data migration or sync. Explicit Save commits encrypted state, not each keystroke. Do not close until saved. Export ciphertext regularly. Passphrase loss is unrecoverable.
+Experimental, synthetic data only. Run `python3 serve_local.py --port 8000`, open http://127.0.0.1:8000/v6.html. Allowlisted loopback server, no directory listing. Existing v0.2–v0.5 entry points and databases remain separate. Import a disposable backup into a fresh profile. Retain originals, passphrases and independent ledger anchors. No production or clinical use.
 
-## ZC-25–36 scope
-| ID | Candidate | Remaining limit |
+## Workstreams
+| ID | Candidate | Remaining limitation |
 |---|---|---|
-| ZC-25 | Encrypted title/body/source editor, create/delete | No encrypted canvas or rich block editor |
-| ZC-26 | Whole-state encrypted checkpoints, transactional restore | 30 snapshots/20 MB capacity; explicit removal; no power-loss guarantee |
-| ZC-27 | Non-extractable AES session key, generation-bound AEAD, authenticated rotation | Old backups retain old key; no OS keychain or anti-rollback anchor |
-| ZC-28 | Encrypted persistent attestations and fingerprint trust UI | Signing key session-only; no verified human identity or hardware keys |
-| ZC-29 | Versioned contradiction rationale bound to current records | No new relation editor or adjudication role model |
-| ZC-30 | Pinned MiniLM ONNX CPU embeddings, chunking and local CLI | External explicit plaintext snapshot; no browser integration |
-| ZC-31 | Frozen 20-query synthetic benchmark vs overlap/BM25/RRF | No external held-out corpus or relevance adjudication |
-| ZC-32 | Inherited bounded Notion ZIP/CSV/Markdown import with path hardening | No full fidelity attachments, database relations, nested archive import |
-| ZC-33 | Stdio MCP session reader and actual subprocess tests | No official external client conformance |
-| ZC-34 | SQLite token/TTL/revocation checked transactionally per request | Scoped plaintext snapshot, not live encrypted vault; no recall of prior disclosures |
-| ZC-35 | Versioned selected-record portable contract | No live ZenOS/Zenesis integration |
-| ZC-36 | Crypto, migration, recovery, stale-tab, authority tests | Manual Safari, real export and independent external audit outstanding |
+| ZC-37 | Encrypted document/title/body, stable line-block editor, visual cards with coordinate positioning and typed edges | Not full AFFiNE rich editing, drag/zoom or collaboration |
+| ZC-38 | Encrypted full-state checkpoints and hash-linked state ledger | 30 revisions and 200 ledger entries, whole-state cost; no external immutable log |
+| ZC-39 | Encrypted persistent P-256 key, explicit trust and permanent fingerprint revocation within ledger | No verified human identity, hardware key, signer rotation or cross-device trust |
+| ZC-40 | Independent exported sequence/hash anchor verifies ancestry, rejects older ciphertext | Optional in browser; anchor must be stored independently and refreshed; complete vault+anchor rollback not detectable |
+| ZC-41 | Frozen synthetic corpus, separate calibration and held-out queries, overlap/BM25/dense/RRF | Shared documents, hand-authored, not a representative external dataset |
+| ZC-42 | Threshold and margin calibrated on separate queries for <=20% empirical selective risk | No distribution-free guarantee, no automatic safety/quality claim |
+| ZC-43 | Candidate retrieval with typed contradiction expansion | Only known edges; unknown contradictions not detected |
+| ZC-44 | Exact source spans, content hashes, explicit human claim review | No entailment, evidence truth or automatic sufficiency proof |
+| ZC-45 | Fresh encrypted-file retrieval on each scoped MCP request with independent anchor | Not live browser IndexedDB; initial v5 grant contains plaintext selected records; process needs vault passphrase |
+| ZC-46 | Transactional one-shot local review receipt, digest/scope/expiry/revocation checks | No external action, no atomic coupling to actual vault; caller-supplied current records are a trusted boundary |
+| ZC-47 | Local interoperable snapshot and receipt sandbox APIs | No live ZenOS/Zenesis integration or external MCP client conformance |
+| ZC-48 | Adversarial model/Python/Chromium tests and reproducible neural benchmarks | Manual Safari, real workspace migration, independent security and operational validation remain open |
 
-## Security boundaries
-AES-256-GCM with PBKDF2-SHA256 600000 iterations, random salt and nonce, generation bound to ciphertext via AAD. A generation mismatch or ciphertext mutation fails closed. An attacker with same-origin code, filesystem access or ability to replay an entire old database is outside the current threat model. Lock clears UI and drops references, not guaranteed RAM erasure. No confidential real data. Rotation changes current encrypted vault only. Trust revocation is not rolled back by historical restoration. Attestations establish possession of a key, not identity or truth. Full revision snapshots include graph data; history retention refuses rather than silently prunes.
+## Evidence and authority
+`evidence_v6.retrieve` returns ranked candidates, exact matching passage spans and known contradiction edges. A retrieval score is not evidence sufficiency. `review` requires explicit human confirmation and valid current source spans; refuses a retrieval abstention or any known contradiction. This is a conservative review workflow, not a proof. `authority_v6` issues and consumes a one-shot approval for a LOCAL receipt only; no external execution tools. Never expose issue/revoke as agent tools. Review objects and current rows must originate from the trusted human-controlled workflow; the Python API is not a security boundary against arbitrary local code.
 
-## Genuine offline semantic retrieval
-The optional model is sentence-transformers/all-MiniLM-L6-v2, Apache-2.0, pinned revision c9745ed1d9f207416be6d2e6f8de32d1f16199bf. ONNX Runtime (MIT), tokenizers (Apache-2.0) and NumPy (BSD) perform local inference. Setup downloads only tokenizer and ONNX model; inference does not call external providers. Model manifest hashes detect local alteration relative to setup, not independent supply-chain authenticity. No confidential data sent to CI. Browser retrieval remains the v4 concept method.
+`live_reader.py` uses the prior session grant and reads the current encrypted v6 export per request, checking an independently retained anchor. Browser edits must be exported explicitly to update that file. It cannot access browser IndexedDB. Set the session token and vault passphrase in the local process environment, not Git; keep exports and grant DB private. Environment secrets, memory, OS and filesystem attackers remain outside the prototype threat model. Revocation denies later transactions, not prior disclosures or in-flight transport. No network listener.
 
+## Benchmarks and reproduction
+Install optional dependencies using requirements-semantic.txt. Download pinned public MiniLM model: `python semantic_retrieval.py --setup --model-dir .zen-model`. Offline inference:
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-semantic.txt
-python semantic_retrieval.py --setup --model-dir .zen-model
-python semantic_retrieval.py --model-dir .zen-model --snapshot approved.json --query "walking rehabilitation" --approve-read-only
 python benchmark_semantic.py --model-dir .zen-model --output semantic-results.json
+python benchmark_evidential.py --model-dir .zen-model --output evidential-results.json
+npm run check
+python v4_python_test.py
+python v5_python_test.py
+python v6_python_test.py
 ```
-The benchmark stores ALL rankings and negative cases, evaluates 18 answerable and two unanswerable queries separately; no threshold or quality claim. Dense always ranks all documents, including irrelevant ones. RRF is not a truth estimator. No tuning after evaluation.
-
-## Revocable agent session
-Explicitly export selected records from the UI. The snapshot is plaintext. Issue a local grant (0600 database), then set the printed token in the MCP process environment as ZENCANVAS_SESSION_TOKEN (do not commit it).
-```sh
-python session_reader.py issue --db grant.db --snapshot approved.json --ttl 900 --approve-read-only
-python session_reader.py serve --db grant.db
-python session_reader.py revoke --db grant.db
-```
-The server exposes only search_approved and rechecks grant state inside a SQLite transaction on every request. Revocation blocks subsequent requests, not already returned copies or filesystem access. The grant database contains plaintext selected records; SQLite journal/free pages may retain them. Remove securely according to local policy. No external network listener, no write tool. Use a private OS account/directory. CLI and MCP processes are not sandboxed.
-
-## Reproduce
-npm run check; npm run benchmark; npm run benchmark:v4; python3 v4_python_test.py; python3 v5_python_test.py. With Playwright 1.51.0 Chromium installed and local server running: python3 browser_test.py; python3 v3_browser_test.py; python3 v4_browser_test.py; python3 v5_browser_test.py. See separate semantic CI job and artifact; actual execution status must be inspected.
-
-## Release gate
-All prior manual acceptance gates and outstanding ZC-01–24 limitations are retained in docs/AUDIT-v0.2.md, docs/AUDIT-v0.3.md, docs/AUDIT-v0.4.md. Do not merge until gates pass. Original code; no outbound project licence selected. Public repository; never commit private records, credentials, snapshots or model binaries.
-
-## Follow-up audit
-Use the allowlist-only local server, not the generic directory server, to avoid exposing backups, model caches, and session databases over HTTP. See docs/AUDIT-v0.5.md. Existing source and exports remain separate from the encrypted vault.
+With Playwright Chromium installed, run browser_test.py and v3_browser_test.py through v6_browser_test.py against the allowlisted server. CI saves complete rankings and selective decisions, including negative cases. Calibration uses fixed grid and empirical risk target; heldout is not used for threshold selection. Prior benchmarks preserved unchanged. See docs/AUDIT-v0.5.md and earlier audit records. All historical manual release gates remain unmet. No external repository changes. Public source, no outbound licence selected.
