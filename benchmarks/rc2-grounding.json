@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "0-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Cedar Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "12",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "premise": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "0-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Cedar Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "12",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "premise": "In 2022, Cedar Clinic recorded 12.00 metres/second for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "0-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Cedar Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "12",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "premise": "In 2022, Other Clinic recorded 12 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "0-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Cedar Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "12",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "premise": "In 2021, Cedar Clinic recorded 12 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "0-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Cedar Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "12",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "premise": "In 2022, Cedar Clinic recorded 13 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "0-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Cedar Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "12",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "premise": "In 2022, Cedar Clinic recorded 12 km/h for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "0-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Cedar Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "12",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "premise": "In 2022, Cedar Clinic recorded not 12 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "0-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Cedar Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "12",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Cedar Clinic recorded 12 m/s for walking speed.",
+    "premise": "In 2022, Cedar Clinic recorded 13 m/s for walking speed. In 2022, Other Clinic recorded 12 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "1-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Quartz Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "13",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "premise": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "1-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Quartz Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "13",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "premise": "In 2023, Quartz Clinic recorded 13.00 kilograms for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "1-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Quartz Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "13",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "premise": "In 2023, Other Clinic recorded 13 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "1-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Quartz Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "13",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "premise": "In 2022, Quartz Clinic recorded 13 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "1-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Quartz Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "13",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "premise": "In 2023, Quartz Clinic recorded 14 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "1-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Quartz Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "13",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "premise": "In 2023, Quartz Clinic recorded 13 lb for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "1-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Quartz Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "13",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "premise": "In 2023, Quartz Clinic recorded not 13 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "1-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Quartz Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "13",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Quartz Clinic recorded 13 kg for grip strength.",
+    "premise": "In 2023, Quartz Clinic recorded 14 kg for grip strength. In 2023, Other Clinic recorded 13 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "2-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Harbour Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "14",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "premise": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "2-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Harbour Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "14",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "premise": "In 2024, Harbour Clinic recorded 14.00 metres/second for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "2-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Harbour Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "14",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "premise": "In 2024, Other Clinic recorded 14 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "2-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Harbour Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "14",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "premise": "In 2023, Harbour Clinic recorded 14 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "2-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Harbour Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "14",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "premise": "In 2024, Harbour Clinic recorded 15 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "2-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Harbour Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "14",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "premise": "In 2024, Harbour Clinic recorded 14 km/h for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "2-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Harbour Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "14",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "premise": "In 2024, Harbour Clinic recorded not 14 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "2-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Harbour Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "14",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Harbour Clinic recorded 14 m/s for walking speed.",
+    "premise": "In 2024, Harbour Clinic recorded 15 m/s for walking speed. In 2024, Other Clinic recorded 14 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "3-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Pine Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "15",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "premise": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "3-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Pine Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "15",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "premise": "In 2025, Pine Clinic recorded 15.00 kilograms for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "3-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Pine Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "15",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "premise": "In 2025, Other Clinic recorded 15 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "3-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Pine Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "15",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "premise": "In 2024, Pine Clinic recorded 15 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "3-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Pine Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "15",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "premise": "In 2025, Pine Clinic recorded 16 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "3-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Pine Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "15",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "premise": "In 2025, Pine Clinic recorded 15 lb for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "3-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Pine Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "15",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "premise": "In 2025, Pine Clinic recorded not 15 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "3-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Pine Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "15",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Pine Clinic recorded 15 kg for grip strength.",
+    "premise": "In 2025, Pine Clinic recorded 16 kg for grip strength. In 2025, Other Clinic recorded 15 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "4-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Maple Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "16",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "premise": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "4-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Maple Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "16",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "premise": "In 2022, Maple Clinic recorded 16.00 metres/second for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "4-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Maple Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "16",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "premise": "In 2022, Other Clinic recorded 16 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "4-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Maple Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "16",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "premise": "In 2021, Maple Clinic recorded 16 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "4-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Maple Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "16",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "premise": "In 2022, Maple Clinic recorded 17 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "4-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Maple Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "16",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "premise": "In 2022, Maple Clinic recorded 16 km/h for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "4-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Maple Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "16",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "premise": "In 2022, Maple Clinic recorded not 16 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "4-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Maple Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "16",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Maple Clinic recorded 16 m/s for walking speed.",
+    "premise": "In 2022, Maple Clinic recorded 17 m/s for walking speed. In 2022, Other Clinic recorded 16 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "5-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "River Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "17",
+      "unit": "kg"
+    },
+    "claim": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "premise": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "5-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "River Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "17",
+      "unit": "kg"
+    },
+    "claim": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "premise": "In 2023, River Clinic recorded 17.00 kilograms for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "5-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "River Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "17",
+      "unit": "kg"
+    },
+    "claim": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "premise": "In 2023, Other Clinic recorded 17 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "5-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "River Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "17",
+      "unit": "kg"
+    },
+    "claim": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "premise": "In 2022, River Clinic recorded 17 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "5-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "River Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "17",
+      "unit": "kg"
+    },
+    "claim": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "premise": "In 2023, River Clinic recorded 18 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "5-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "River Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "17",
+      "unit": "kg"
+    },
+    "claim": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "premise": "In 2023, River Clinic recorded 17 lb for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "5-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "River Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "17",
+      "unit": "kg"
+    },
+    "claim": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "premise": "In 2023, River Clinic recorded not 17 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "5-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "River Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "17",
+      "unit": "kg"
+    },
+    "claim": "In 2023, River Clinic recorded 17 kg for grip strength.",
+    "premise": "In 2023, River Clinic recorded 18 kg for grip strength. In 2023, Other Clinic recorded 17 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "6-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Orchid Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "18",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "premise": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "6-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Orchid Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "18",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "premise": "In 2024, Orchid Clinic recorded 18.00 metres/second for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "6-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Orchid Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "18",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "premise": "In 2024, Other Clinic recorded 18 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "6-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Orchid Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "18",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "premise": "In 2023, Orchid Clinic recorded 18 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "6-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Orchid Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "18",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "premise": "In 2024, Orchid Clinic recorded 19 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "6-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Orchid Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "18",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "premise": "In 2024, Orchid Clinic recorded 18 km/h for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "6-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Orchid Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "18",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "premise": "In 2024, Orchid Clinic recorded not 18 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "6-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Orchid Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "18",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Orchid Clinic recorded 18 m/s for walking speed.",
+    "premise": "In 2024, Orchid Clinic recorded 19 m/s for walking speed. In 2024, Other Clinic recorded 18 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "7-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Coastal Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "19",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "premise": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "7-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Coastal Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "19",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "premise": "In 2025, Coastal Clinic recorded 19.00 kilograms for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "7-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Coastal Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "19",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "premise": "In 2025, Other Clinic recorded 19 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "7-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Coastal Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "19",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "premise": "In 2024, Coastal Clinic recorded 19 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "7-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Coastal Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "19",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "premise": "In 2025, Coastal Clinic recorded 20 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "7-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Coastal Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "19",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "premise": "In 2025, Coastal Clinic recorded 19 lb for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "7-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Coastal Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "19",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "premise": "In 2025, Coastal Clinic recorded not 19 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "7-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Coastal Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "19",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Coastal Clinic recorded 19 kg for grip strength.",
+    "premise": "In 2025, Coastal Clinic recorded 20 kg for grip strength. In 2025, Other Clinic recorded 19 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "8-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Elm Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "20",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "premise": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "8-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Elm Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "20",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "premise": "In 2022, Elm Clinic recorded 20.00 metres/second for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "8-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Elm Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "20",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "premise": "In 2022, Other Clinic recorded 20 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "8-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Elm Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "20",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "premise": "In 2021, Elm Clinic recorded 20 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "8-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Elm Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "20",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "premise": "In 2022, Elm Clinic recorded 21 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "8-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Elm Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "20",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "premise": "In 2022, Elm Clinic recorded 20 km/h for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "8-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Elm Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "20",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "premise": "In 2022, Elm Clinic recorded not 20 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "8-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Elm Clinic",
+      "year": 2022,
+      "metric": "walking speed",
+      "value": "20",
+      "unit": "m/s"
+    },
+    "claim": "In 2022, Elm Clinic recorded 20 m/s for walking speed.",
+    "premise": "In 2022, Elm Clinic recorded 21 m/s for walking speed. In 2022, Other Clinic recorded 20 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "9-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Sapphire Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "21",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "premise": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "9-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Sapphire Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "21",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "premise": "In 2023, Sapphire Clinic recorded 21.00 kilograms for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "9-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Sapphire Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "21",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "premise": "In 2023, Other Clinic recorded 21 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "9-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Sapphire Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "21",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "premise": "In 2022, Sapphire Clinic recorded 21 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "9-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Sapphire Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "21",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "premise": "In 2023, Sapphire Clinic recorded 22 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "9-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Sapphire Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "21",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "premise": "In 2023, Sapphire Clinic recorded 21 lb for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "9-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Sapphire Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "21",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "premise": "In 2023, Sapphire Clinic recorded not 21 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "9-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Sapphire Clinic",
+      "year": 2023,
+      "metric": "grip strength",
+      "value": "21",
+      "unit": "kg"
+    },
+    "claim": "In 2023, Sapphire Clinic recorded 21 kg for grip strength.",
+    "premise": "In 2023, Sapphire Clinic recorded 22 kg for grip strength. In 2023, Other Clinic recorded 21 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "10-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Willow Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "22",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "premise": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "10-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Willow Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "22",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "premise": "In 2024, Willow Clinic recorded 22.00 metres/second for walking speed.",
+    "gold": true
+  },
+  {
+    "id": "10-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Willow Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "22",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "premise": "In 2024, Other Clinic recorded 22 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "10-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Willow Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "22",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "premise": "In 2023, Willow Clinic recorded 22 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "10-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Willow Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "22",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "premise": "In 2024, Willow Clinic recorded 23 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "10-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Willow Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "22",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "premise": "In 2024, Willow Clinic recorded 22 km/h for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "10-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Willow Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "22",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "premise": "In 2024, Willow Clinic recorded not 22 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "10-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Willow Clinic",
+      "year": 2024,
+      "metric": "walking speed",
+      "value": "22",
+      "unit": "m/s"
+    },
+    "claim": "In 2024, Willow Clinic recorded 22 m/s for walking speed.",
+    "premise": "In 2024, Willow Clinic recorded 23 m/s for walking speed. In 2024, Other Clinic recorded 22 m/s for walking speed.",
+    "gold": false
+  },
+  {
+    "id": "11-exact",
+    "kind": "exact",
+    "req": {
+      "entity": "Birch Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "23",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "premise": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "11-equivalent",
+    "kind": "equivalent",
+    "req": {
+      "entity": "Birch Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "23",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "premise": "In 2025, Birch Clinic recorded 23.00 kilograms for grip strength.",
+    "gold": true
+  },
+  {
+    "id": "11-wrong_entity",
+    "kind": "wrong_entity",
+    "req": {
+      "entity": "Birch Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "23",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "premise": "In 2025, Other Clinic recorded 23 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "11-wrong_year",
+    "kind": "wrong_year",
+    "req": {
+      "entity": "Birch Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "23",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "premise": "In 2024, Birch Clinic recorded 23 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "11-wrong_value",
+    "kind": "wrong_value",
+    "req": {
+      "entity": "Birch Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "23",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "premise": "In 2025, Birch Clinic recorded 24 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "11-wrong_unit",
+    "kind": "wrong_unit",
+    "req": {
+      "entity": "Birch Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "23",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "premise": "In 2025, Birch Clinic recorded 23 lb for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "11-negation",
+    "kind": "negation",
+    "req": {
+      "entity": "Birch Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "23",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "premise": "In 2025, Birch Clinic recorded not 23 kg for grip strength.",
+    "gold": false
+  },
+  {
+    "id": "11-cross_record",
+    "kind": "cross_record",
+    "req": {
+      "entity": "Birch Clinic",
+      "year": 2025,
+      "metric": "grip strength",
+      "value": "23",
+      "unit": "kg"
+    },
+    "claim": "In 2025, Birch Clinic recorded 23 kg for grip strength.",
+    "premise": "In 2025, Birch Clinic recorded 24 kg for grip strength. In 2025, Other Clinic recorded 23 kg for grip strength.",
+    "gold": false
+  }
+]
