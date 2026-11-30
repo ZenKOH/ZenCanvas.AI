@@ -4,3 +4,17 @@ node_modules/
 .env.*
 zencanvas-*.json
 backups/
+
+# Local models, private vault/agent outputs and environment
+.venv/
+.zen-model/
+__pycache__/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+approved*.json
+*snapshot*.json
+workspace.json
+workspace.json.manifest.json
+semantic-results.json
