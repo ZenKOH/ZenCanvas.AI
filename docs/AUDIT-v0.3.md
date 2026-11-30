@@ -1,0 +1,14 @@
+# v0.3 negative findings and release gates
+- v0.2 original runner incompatibility: run 46326112909.
+- v0.2 audit pre-fix run 46326969681: 9/11 Chromium tests passed; stale verification status reproduced, quota injection test itself errored.
+- v0.2 intermediate run 46327012130: stale status test passed, quota injection still errored.
+- v0.2 final run 46327233788: 18 model + 11 Chromium passed; manual Safari and real v0.1 export remain untested.
+- v0.3 initial run 46327432687, head 5b56c09a174e4bc143ebe08c31c7dd4dcf243679: 27 model + 11 v2 browser + 5/6 v3 browser passed; relationship selector could not be resolved by exact accessible label, so graph/retrieval browser scenario did not finish. Preserve failure. Add explicit aria-labels before rerun.
+- The real concurrent IndexedDB test produced exactly one successful writer; injected abort preserved previous record. Stale tab was rejected. Corrupted database was not overwritten.
+- Synthetic scale benchmark (single run, not latency guarantee): 100 records migration 3.145 ms, indexing 2.030 ms, pre-indexed retrieval 7.715 ms; 2000 records migration 25.099 ms, indexing 16.026 ms, pre-indexed retrieval 5.889 ms, serialized size 2208834 bytes.
+- Remaining gaps: manual Safari, real workspace migration, independent security audit, full Notion archive import, authenticated provenance, external agent interface, durable immutable revision history, browser rendering/storage performance. No clinical data.
+
+## Follow-up adversarial audit (v0.3)
+Frozen regression commit 1c97b316175f538eb2a534fee5c741d6ef5058c9. Source review: unsigned raw v3 import bypassed checksum, changed evidence body retained provenance, invalid dates accepted, deleted records lost metadata and typed relationships, synchronous IndexedDB clone exception lacked explicit abort. Fixes fc2505b and d3e867f plus recovery UI/browser scenarios. Existing history lacking metadata is not retroactively recoverable. Deleted-record recovery restores surviving outgoing links and typed edges, downgrades status, does not recreate incoming legacy links, original canvas coordinates or provenance. Previously accepted malformed dates now fail closed, preserve database and original export; manual repair required. Original v0.2 divergence reconciled at 1f9407c with no file changes. Manual Safari and actual user export remain non-waived release gates. Full Notion import, external agent interface, semantic retrieval, power-loss and scale UI measurements remain follow-on work. No claim of independent third-party audit.
+
+Executed audit: run 46330875612 reproduced all 4 new model failures (27/31 passed). Run 46330984989 passed 31/31 model, 11/11 legacy browser and 7/8 v3 browser; deleted record restored but sidebar stayed stale. Corrected sidebar refresh at 70cf34e. Run the same browser test again; no acceptance criteria removed.
