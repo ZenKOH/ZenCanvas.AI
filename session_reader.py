@@ -1,6 +1,7 @@
 """Local revocable session reader. Plaintext approved scope; no live vault access."""
 import argparse, json, os, secrets, sqlite3, sys, time
 from pathlib import Path
+from contextlib import closing
 from mcp_reader import load_snapshot,dispatch,MAX_LINE
 def connect(path):
     p=Path(path)
@@ -13,12 +14,12 @@ def issue(path,snapshot,ttl):
     rows=load_snapshot(snapshot);p=Path(path);fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.close(fd)
     token=secrets.token_urlsafe(32)
     import hashlib
-    with connect(p) as c:
+    with closing(connect(p)) as c:
         c.execute("CREATE TABLE grant_state (token_hash TEXT PRIMARY KEY, expires REAL, revoked INTEGER, records TEXT)")
         c.execute("INSERT INTO grant_state VALUES (?,?,0,?)",(hashlib.sha256(token.encode()).hexdigest(),time.time()+ttl,json.dumps(rows)))
     return token
 def revoke(path):
-    with connect(path) as c:
+    with closing(connect(path)) as c:
         c.execute("BEGIN IMMEDIATE")
         c.execute("UPDATE grant_state SET revoked=1, records='[]'")
         c.commit()
@@ -27,7 +28,7 @@ def request(path,token,msg,clock=time.time):
     ident=msg.get("id") if isinstance(msg,dict) else None
     def deny():return {"jsonrpc":"2.0","id":ident if type(ident) in (str,int,type(None)) else None,"error":{"code":-32001,"message":"Session not authorised"}}
     try:
-        with connect(path) as c:
+        with closing(connect(path)) as c:
             c.execute("BEGIN IMMEDIATE")
             row=c.execute("SELECT expires,revoked,records FROM grant_state WHERE token_hash=?",(hashlib.sha256(token.encode()).hexdigest(),)).fetchone()
             if not row or row[1] or clock()>=row[0]:c.rollback();return deny()
