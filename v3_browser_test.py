@@ -77,5 +77,20 @@ class V3Tests(unittest.TestCase):
         p.reload()
         expect(p.locator("#save")).to_have_text("Saving paused")
         self.assertEqual(p.evaluate("async()=>{let db=await ZenStore.open();let x=await ZenStore.read(db);db.close();return x.data}"),{"bad":True})
+    def test_deleted_record_recovery(self):
+        p=self.page
+        self.open_example()
+        p.once("dialog",lambda d:d.accept())
+        p.get_by_role("button",name="Delete item").click()
+        expect(p.locator("#save")).to_have_text("Saved locally")
+        p.locator("#history").click()
+        p.once("dialog",lambda d:d.accept())
+        p.get_by_role("button",name="Recover deleted record").click()
+        expect(p.locator("#save")).to_have_text("Saved locally")
+        self.open_example()
+        self.assertIn("local-first",p.get_by_label("Block 1 text").input_value())
+    def test_noncloneable_write_rolls_back(self):
+        result=self.page.evaluate("""async()=>{let db=await ZenStore.open('clone-error');let a=await ZenStore.commit(db,0,{x:1});let rejected=false;try{await ZenStore.commit(db,a.generation,{fn:()=>1})}catch{rejected=true}let b=await ZenStore.read(db);db.close();return {rejected,unchanged:JSON.stringify(a)===JSON.stringify(b)}}""")
+        self.assertEqual(result,{"rejected":True,"unchanged":True})
 if __name__=="__main__":
     unittest.main(verbosity=2)
