@@ -58,6 +58,11 @@ jobs:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
         run: python benchmark_evidential.py --model-dir /tmp/zen-model --output evidential-results.json
+      - name: Verify actual neural citations and contradiction gate
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python evidence_smoke.py --model-dir /tmp/zen-model --results evidential-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
