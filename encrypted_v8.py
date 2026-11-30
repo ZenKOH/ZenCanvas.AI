@@ -6,6 +6,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from authority_v6 import connect,tokenhash
 from requirements_v7 import assess,extract
 from evidence_v6 import digest
+from independent_v8 import independent_support
 MAX=20_000_000
 def keycheck(key):
     if not isinstance(key,bytes) or len(key)!=32:raise ValueError("32-byte external key required")
@@ -32,7 +33,7 @@ def verify_certificate(s,candidate):
     # Separate verifier compares full recomputed representation, not a caller success flag.
     if not isinstance(candidate,dict) or "requirements" not in candidate:return False
     actual=cert(s,candidate["requirements"])
-    return actual["assessment"]["sufficient"] and digest(actual)==digest(candidate)
+    return actual["assessment"]["sufficient"] and independent_support(s["rows"],candidate["requirements"]) and digest(actual)==digest(candidate)
 def replace(path,key,rows,expected):
     extract(rows)
     if type(expected) is not int or expected<1:raise ValueError("invalid generation")
