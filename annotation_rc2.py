@@ -10,7 +10,7 @@ def fetch(url):
     return b
 def setup(root):
     root.mkdir(parents=True,exist_ok=True)
-    commit=json.loads(fetch("https://api.github.com/repos/megagonlabs/factlens/commits/main"))["sha"]
+    commit="835bc5e4754aa86c27eab5764649e796900eb7c8"
     tree=json.loads(fetch(f"https://api.github.com/repos/megagonlabs/factlens/git/trees/{commit}?recursive=1"))["tree"]
     paths=[x["path"] for x in tree if x["type"]=="blob" and x["path"].startswith("synthetic/") and x["path"].endswith((".json",".jsonl",".csv"))]
     if not paths:raise ValueError("no supported data paths")
@@ -49,7 +49,14 @@ def main():
                     try:sub=ast.literal_eval(sub)
                     except (ValueError,SyntaxError):sub=None
             if not isinstance(c,str) or not isinstance(sub,list) or not sub or any(not isinstance(s,str) for s in sub):skipped+=1;continue
-            try:ratings={k:float(r[k]) for k in keys}
+            try:
+                ratings={}
+                for k in keys:
+                    if k.startswith("coverage"):ratings[k]=float(r[k])
+                    else:
+                        values=json.loads(r[k]) if isinstance(r[k],str) else r[k]
+                        if not isinstance(values,list) or len(values)!=len(sub) or not values:raise ValueError("rating alignment")
+                        ratings[k]=sum(map(float,values))/len(values)
             except (ValueError,TypeError):skipped+=1;continue
             if not all(__import__("math").isfinite(v) for v in ratings.values()):skipped+=1;continue
             h=" ".join(sub);ct,ht=tok(c),tok(h);overlap=len(ct&ht)
