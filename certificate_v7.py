@@ -12,7 +12,7 @@ def create(path,rows):
         c.executescript("CREATE TABLE evidence(id INTEGER PRIMARY KEY CHECK(id=1),generation INTEGER,rows TEXT);CREATE TABLE grants(token TEXT PRIMARY KEY,expires REAL,used INTEGER,revoked INTEGER,certificate TEXT);CREATE TABLE receipts(id INTEGER PRIMARY KEY,token TEXT UNIQUE,certificate TEXT);")
         c.execute("INSERT INTO evidence VALUES(1,1,?)",(json.dumps(rows),))
 def replace(path,rows,expected):
-    if type(expected) is not int or expected<1:raise ValueError("invalid generation")
+    if type(expected) is not int or expected<0:raise ValueError("invalid generation")
     extract(rows)
     with closing(connect(path)) as c:
         c.execute("BEGIN IMMEDIATE");r=c.execute("SELECT generation FROM evidence").fetchone()
