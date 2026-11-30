@@ -11,12 +11,13 @@ def fetch(url):
 def setup(root):
     root.mkdir(parents=True,exist_ok=True)
     commit="835bc5e4754aa86c27eab5764649e796900eb7c8"
-    tree=json.loads(fetch(f"https://api.github.com/repos/megagonlabs/factlens/git/trees/{commit}?recursive=1"))["tree"]
-    paths=[x["path"] for x in tree if x["type"]=="blob" and x["path"].startswith("synthetic/") and x["path"].endswith((".json",".jsonl",".csv"))]
+    paths=["synthetic/fact_lens_synthetic_sub_claims.csv"]
     if not paths:raise ValueError("no supported data paths")
     manifest={"commit":commit,"files":{}}
     for i,p in enumerate(paths):
-        b=fetch(f"https://raw.githubusercontent.com/megagonlabs/factlens/{commit}/{p}");name=str(i)+Path(p).suffix;(root/name).write_bytes(b);manifest["files"][name]={"source":p,"sha256":hashlib.sha256(b).hexdigest()}
+        b=fetch(f"https://raw.githubusercontent.com/megagonlabs/factlens/{commit}/{p}")
+        if hashlib.sha256(b).hexdigest()!="83f229154e2a146ee63bfa56035ec39e89b6979f49891e05dd77d7c28727c523":raise ValueError("pinned source hash mismatch")
+        name=str(i)+Path(p).suffix;(root/name).write_bytes(b);manifest["files"][name]={"source":p,"sha256":hashlib.sha256(b).hexdigest()}
     (root/"manifest.json").write_text(json.dumps(manifest,indent=2))
 def records(p):
     if p.suffix==".csv":
