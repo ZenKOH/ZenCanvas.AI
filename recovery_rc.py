@@ -43,6 +43,7 @@ def state(c,key,vid):
 def recover(c,journal,key,vid):
     g,b,s=state(c,key,vid);j=read_j(journal,key,vid);p=point(g,b)
     if j["phase"]=="final" and p==j["current"]:return g,b,s
+    if j["phase"]=="pending" and "cipher" in j:raise ValueError("journal-first recovery required")
     if j["phase"]=="pending" and p in (j["old"],j["new"]):
         write_j(journal,key,{"vault":vid,"phase":"final","current":p});return g,b,s
     raise ValueError("rollback or foreign state")
